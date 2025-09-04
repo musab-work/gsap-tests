@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GSAP All-In-One Demo</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #111;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+      padding: 40px;
+    }
+    .row {
+      display: flex;
+      gap: 20px;
+    }
+    .box {
+      width: 60px;
+      height: 60px;
+      background: #ff4d4d;
+      border-radius: 8px;
+    }
+    .circle {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #4d94ff;
+    }
+    .label {
+      font-size: 14px;
+      text-align: center;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <h1>GSAP Demo: All Major Types</h1>
+
+  <!-- Different examples -->
+  <div class="row">
+    <div class="box box1"></div>
+    <div class="label">gsap.to()</div>
+  </div>
+
+  <div class="row">
+    <div class="box box2"></div>
+    <div class="label">gsap.from()</div>
+  </div>
+
+  <div class="row">
+    <div class="box box3"></div>
+    <div class="label">gsap.fromTo()</div>
+  </div>
+
+  <div class="row">
+    <div class="box box4"></div>
+    <div class="label">Keyframes</div>
+  </div>
+
+  <div class="row">
+    <div class="circle circle1"></div>
+    <div class="circle circle2"></div>
+    <div class="circle circle3"></div>
+    <div class="label">Stagger + Ease</div>
+  </div>
+
+  <div class="row">
+    <div class="box box5"></div>
+    <div class="label">Timeline</div>
+  </div>
+
+  <!-- GSAP CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+  <script>
+    // 1) Basic to() animation: move + rotate
+    gsap.to(".box1", { 
+      x: -150, 
+      rotation: 360, 
+      duration: 1, 
+      ease: "bounce.out"
+    });
+
+    // 2) from(): starts from a value, animates to default
+    gsap.from(".box2", { 
+      x: -150, 
+      opacity: 0, 
+      duration: 1, 
+      delay: 1, 
+      ease: "bounce.out"
+    });
+
+    // 3) fromTo(): explicitly define start and end
+    gsap.fromTo(".box3", 
+      { scale: 0.3, backgroundColor: "#00ff99" },
+      { scale: 1, backgroundColor: "#ff4d4d", duration: 1, delay: 2, ease: "elastic.out(1, 0.4)" }
+    );
+
+    // 4) Keyframes: multiple steps in one tween
+    gsap.to(".box4", { 
+      keyframes: [
+        { x: 50, duration: 0.5 },
+        { y: 25, duration: 0.5 },
+        { x: -100, duration: 0.5 },
+        { y: 100, duration: 0.5 },
+      ],
+      repeat: 1,
+      yoyo: true,
+      delay: 3
+    });
+
+    // 5) Stagger: animate multiple elements with delay
+    gsap.from(".circle", { 
+      y: -80, 
+      opacity: 0, 
+      duration: 0.8, 
+      stagger: 0.2, 
+      delay: 5,
+      ease: "back.out(1.7)" 
+    });
+
+    // 6) Timeline: chain animations in order
+    const tl = gsap.timeline({ delay: 7, defaults: { duration: 0.5, ease: "power1.out" } });
+    tl.to(".box5", { x: 100 })
+      .to(".box5", { rotation: 180 })
+      .to(".box5", { scale: 1.5, backgroundColor: "#4d94ff" })
+      .to(".box5", { x: 0, rotation: 0, scale: 1 });
+  </script>
+</body>
+</html>
