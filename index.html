@@ -14,10 +14,61 @@
       align-items: center;
       gap: 40px;
       padding: 40px;
+      margin: 0;
     }
+
+    /* ===== HEADER STYLES ===== */
+    header {
+      width: 100%;
+      max-width: 1100px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 30px;
+      background: #1a1a1a;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      width: 21%;
+      font-size: 20px;
+      font-weight: bold;
+      color: #4d94ff;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 5px 10px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      background: #333;
+      border-radius: 6px;
+      color: #4d94ff;
+    }
+
+    /* ===== EXISTING DEMO STYLES ===== */
     .row {
       display: flex;
       gap: 20px;
+      align-items: center;
     }
     .box {
       width: 60px;
@@ -39,10 +90,28 @@
   </style>
 </head>
 <body>
-  <h1>GSAP Demo: All Major Types</h1>
+  <!-- HEADER WITH NAVIGATION -->
+  <header>
+    <div class="logo">GSAP Demos</div>
+    <nav>
+      <ul>
+        <li><a href="gsap-demo-site1-gsap-observer.html">Horizontal Scroll by Observer</a></li>
+        <li><a href="gsap-demo-site1-gsap-scrolltrigger.html">Horizontal Scroll by Scrolltrigger</a></li>
+        <li><a href="gsap-demo-site1-no-plugin.html">Horizontal Scroll no plugin</a></li>
+        <li><a href="gsap-scrolltrigger-position.html">Scrolltrigger Scrub Position</a></li>
+        <li><a href="gsap-scrollsmoother-demo.html">ScrollSmoother Demo</a></li>
+        <li><a href="gsap-scrolltrigger-timeline-demo.html">Scrolltrigger with timeline</a></li>
+        <li><a href="gsap-demo-site2-gsap.html">Demo Site 2</a></li>
+        <li><a href="lerping.html">Lerping Demo</a></li>
+        <li><a href="https://github.com/musab-work/gsap-tests" target="_blank">Repo</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <h1 id="home">GSAP Demo: All Major Types</h1>
 
   <!-- Different examples -->
-  <div class="row">
+  <div id="examples" class="row">
     <div class="box box1"></div>
     <div class="label">gsap.to()</div>
   </div>

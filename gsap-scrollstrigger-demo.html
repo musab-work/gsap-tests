@@ -33,9 +33,9 @@
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: ".box",
-        start: "center center",   // start when .box hits the center of viewport
-        end: "bottom+=1000 right", // extend scroll distance for smooth timeline
-        scrub: 3,           // binds animation progress to scroll
+        start: "clamp(center center)",   // start when .box hits the center of viewport
+        end: "bottom+=2000", // extend scroll distance for smooth timeline
+        scrub: true,           // binds animation progress to scroll
         pin: true,
         markers: true,         // shows start & end markers (remove in production)
       }

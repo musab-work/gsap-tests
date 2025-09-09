@@ -62,9 +62,9 @@
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: ".container",      // element to watch
-        start: "top center",        // when top of .container hits center of viewport
-        end: "bottom+=5000 center",               // scroll distance for the animation to run (you can change)
-        scrub: true,                // bind timeline progress to scrollbar
+        start: "clamp(top center)",        // when top of .container hits center of viewport
+        end: "+=7000",               // scroll distance for the animation to run (you can change)
+        scrub: 2,                // bind timeline progress to scrollbar
         pin: true,                  // pin the container while animating
         markers: true               // show markers (remove in production)
       }
