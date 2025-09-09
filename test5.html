@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lerp Demo</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #111;
+      color: white;
+      font-family: sans-serif;
+      overflow: hidden;
+    }
+
+    .dot {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background: cyan;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .dot.instant {
+      background: magenta;
+    }
+
+    p {
+      position: absolute;
+      top: 20px;
+      text-align: center;
+      width: 100%;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <p>💡 Move your mouse — Cyan uses <strong>lerp()</strong>, Magenta jumps instantly</p>
+  
+  <div class="dot" id="lerpDot"></div>
+  <div class="dot instant" id="instantDot"></div>
+
+  <script>
+    // Helper: Lerp function
+    function lerp(start, end, t) {
+      return start + (end - start) * t;
+    }
+
+    // Dots
+    const lerpDot = document.getElementById("lerpDot");
+    const instantDot = document.getElementById("instantDot");
+
+    let targetX = window.innerWidth / 1;
+    let targetY = window.innerHeight / 1;
+
+    let lerpX = targetX;
+    let lerpY = targetY;
+
+    window.addEventListener("mousemove", (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+    });
+
+    function animate() {
+      // Lerp values toward target
+      lerpX = lerp(lerpX, targetX, 0.1); // 0.1 = speed factor (smaller = smoother/slower)
+      lerpY = lerp(lerpY, targetY, 0.1);
+
+      // Apply to elements
+      lerpDot.style.transform = `translate(${lerpX}px, ${lerpY}px)`; // smooth
+      instantDot.style.transform = `translate(${targetX}px, ${targetY}px)`; // instant
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>

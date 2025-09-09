@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BuildNext | Smart Construction Solutions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* html {
+      scroll-behavior: smooth;
+    } */
+    /* Animation Styles */
+    /* .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+    .fade-in.show { opacity: 1; transform: translateY(0); } */
+    
+    /* Preloader full screen overlay */
+    #preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #ffffff; /* change to match your site background */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999; /* stays on top */
+    }
+
+    /* Loader animation (spinner) */
+    .loader {
+      width: 50px;
+      height: 50px;
+      border: 5px solid #ddd;
+      border-top-color: #3498db;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Hide page scroll while loading */
+    body.loading {
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="loader"></div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="bg-white shadow fixed w-full top-0 left-0 z-50">
+    <div class="max-w-7xl mx-auto flex justify-between items-center p-4">
+      <h1 class="text-2xl font-bold text-blue-700">BuildNext</h1>
+      <nav class="hidden md:flex space-x-6 font-medium">
+        <a href="#home" class="hover:text-blue-700">Home</a>
+        <a href="#services" class="hover:text-blue-700">Services</a>
+        <a href="#process" class="hover:text-blue-700">Process</a>
+        <a href="#projects" class="hover:text-blue-700">Projects</a>
+        <a href="#team" class="hover:text-blue-700">Team</a>
+        <a href="#faq" class="hover:text-blue-700">FAQ</a>
+        <a href="#contact" class="hover:text-blue-700">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <div id="smooth-wrapper">
+    <div id="smooth-content">
+
+      <!-- HERO -->
+      <section id="home" class="relative h-screen flex items-center justify-center bg-cover bg-center text-white"
+        style="background-image:url('https://images.unsplash.com/photo-1536104968055-4d61aa56f46a?auto=format&fit=crop&w=1600&q=80');">
+        <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+        <div class="relative text-center max-w-3xl px-4">
+          <h2 class="text-5xl md:text-6xl font-bold mb-4">Building Smarter. Building Better.</h2>
+          <p class="text-lg md:text-xl mb-6">We deliver next-generation construction solutions that are sustainable, efficient, and innovative.</p>
+          <a href="#services" class="bg-blue-600 text-white px-6 py-3 rounded-full hover:bg-blue-500 transition">Explore Our Services</a>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section id="services" class="py-20 fade-in bg-gray-100">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+          <h3 class="text-3xl font-bold mb-12">Our Services</h3>
+          <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white rounded-xl shadow p-6">
+              <h4 class="text-xl font-bold text-blue-700 mb-3">Design & Planning</h4>
+              <p>Architectural and engineering solutions that balance creativity with practicality.</p>
+            </div>
+            <div class="bg-white rounded-xl shadow p-6">
+              <h4 class="text-xl font-bold text-blue-700 mb-3">Construction Management</h4>
+              <p>End-to-end project execution with complete transparency and efficiency.</p>
+            </div>
+            <div class="bg-white rounded-xl shadow p-6">
+              <h4 class="text-xl font-bold text-blue-700 mb-3">Sustainability Consulting</h4>
+              <p>Green building strategies to reduce environmental impact and costs.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROCESS -->
+      <section id="process" class="py-20 fade-in">
+        <div class="max-w-6xl mx-auto px-4">
+          <h3 class="text-3xl font-bold text-center mb-12">Our Process</h3>
+          <div class="grid md:grid-cols-4 gap-8 text-center">
+            <div class="bg-white shadow rounded-xl p-6">
+              <span class="text-3xl font-bold text-blue-700">01</span>
+              <h4 class="mt-3 font-semibold">Consultation</h4>
+              <p>Understanding your vision and needs.</p>
+            </div>
+            <div class="bg-white shadow rounded-xl p-6">
+              <span class="text-3xl font-bold text-blue-700">02</span>
+              <h4 class="mt-3 font-semibold">Design</h4>
+              <p>Collaborative design tailored to your goals.</p>
+            </div>
+            <div class="bg-white shadow rounded-xl p-6">
+              <span class="text-3xl font-bold text-blue-700">03</span>
+              <h4 class="mt-3 font-semibold">Build</h4>
+              <p>Efficient construction using modern methods.</p>
+            </div>
+            <div class="bg-white shadow rounded-xl p-6">
+              <span class="text-3xl font-bold text-blue-700">04</span>
+              <h4 class="mt-3 font-semibold">Deliver</h4>
+              <p>On-time completion with full client satisfaction.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" class="py-20 bg-blue-700 text-white fade-in">
+        <div class="max-w-6xl mx-auto px-4">
+          <h3 class="text-3xl font-bold text-center mb-12">Our Projects</h3>
+          <div class="grid md:grid-cols-3 gap-8">
+            <div class="rounded-xl overflow-hidden shadow-lg bg-white text-gray-800">
+              <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=800&q=80" class="h-48 w-full object-cover">
+              <div class="p-4">
+                <h4 class="text-xl font-bold">Corporate HQ</h4>
+                <p>LEED-certified corporate headquarters with smart building automation.</p>
+              </div>
+            </div>
+            <div class="rounded-xl overflow-hidden shadow-lg bg-white text-gray-800">
+              <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118d?auto=format&fit=crop&w=800&q=80" class="h-48 w-full object-cover">
+              <div class="p-4">
+                <h4 class="text-xl font-bold">Warehouse Facility</h4>
+                <p>Large-scale logistics center with energy-efficient design.</p>
+              </div>
+            </div>
+            <div class="rounded-xl overflow-hidden shadow-lg bg-white text-gray-800">
+              <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80" class="h-48 w-full object-cover">
+              <div class="p-4">
+                <h4 class="text-xl font-bold">Innovation Lab</h4>
+                <p>High-tech R&D facility featuring flexible workspaces.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEAM -->
+      <section id="team" class="py-20 fade-in bg-gray-100">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+          <h3 class="text-3xl font-bold mb-12">Meet Our Team</h3>
+          <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white p-6 rounded-xl shadow">
+              <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-24 h-24 mx-auto rounded-full mb-4">
+              <h4 class="font-bold text-lg">John Smith</h4>
+              <p class="text-gray-500">CEO & Founder</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow">
+              <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-24 h-24 mx-auto rounded-full mb-4">
+              <h4 class="font-bold text-lg">Emily Clark</h4>
+              <p class="text-gray-500">Lead Architect</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow">
+              <img src="https://randomuser.me/api/portraits/men/56.jpg" class="w-24 h-24 mx-auto rounded-full mb-4">
+              <h4 class="font-bold text-lg">David Lee</h4>
+              <p class="text-gray-500">Project Manager</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="py-20 fade-in">
+        <div class="max-w-4xl mx-auto px-4">
+          <h3 class="text-3xl font-bold text-center mb-10">Frequently Asked Questions</h3>
+          <div class="space-y-6">
+            <div class="bg-white p-4 shadow rounded-xl">
+              <h4 class="font-semibold text-lg">How long does a typical project take?</h4>
+              <p class="text-gray-600">Timelines vary by project size, but we always provide a detailed schedule and keep you updated at every stage.</p>
+            </div>
+            <div class="bg-white p-4 shadow rounded-xl">
+              <h4 class="font-semibold text-lg">Do you handle permits and approvals?</h4>
+              <p class="text-gray-600">Yes! We take care of all permits, paperwork, and compliance requirements for a smooth process.</p>
+            </div>
+            <div class="bg-white p-4 shadow rounded-xl">
+              <h4 class="font-semibold text-lg">Can you work with my existing architect?</h4>
+              <p class="text-gray-600">Absolutely. We collaborate with external architects and consultants to make your vision a reality.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section id="contact" class="py-20 bg-blue-700 text-white text-center fade-in">
+        <h3 class="text-3xl font-bold mb-4">Let's Build Something Great</h3>
+        <p class="mb-6">Contact us today to get a free consultation and start your next project with confidence.</p>
+        <a href="#" class="bg-white text-blue-700 px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition">Get in Touch</a>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="bg-gray-900 text-gray-300 py-10">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-6 px-4">
+          <div>
+            <h4 class="text-xl font-bold text-white mb-2">BuildNext</h4>
+            <p>123 Innovation Drive, Chicago, IL</p>
+            <p>Email: hello@buildnext.com</p>
+          </div>
+          <div>
+            <h4 class="font-bold text-white mb-2">Quick Links</h4>
+            <ul class="space-y-1">
+              <li><a href="#services" class="hover:underline">Services</a></li>
+              <li><a href="#projects" class="hover:underline">Projects</a></li>
+              <li><a href="#team" class="hover:underline">Team</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold text-white mb-2">Follow Us</h4>
+            <div class="flex space-x-4">
+              <a href="#" class="hover:text-white">Facebook</a>
+              <a href="#" class="hover:text-white">LinkedIn</a>
+              <a href="#" class="hover:text-white">Instagram</a>
+            </div>
+          </div>
+        </div>
+        <p class="text-center text-gray-500 mt-8">&copy; 2025 BuildNext. All rights reserved.</p>
+      </footer>
+
+    </div>
+  </div>
+  <script>
+    // Add loading class so scroll is disabled
+    document.body.classList.add("loading");
+
+    window.addEventListener("load", function () {
+      const preloader = document.getElementById("preloader");
+
+      // Fade out smoothly
+      preloader.style.opacity = "0";
+      preloader.style.transition = "opacity 0.5s ease";
+
+      preloader.style.display = "none";
+      document.body.classList.remove("loading");
+    });
+  </script>
+  <!-- IntersectionObserver for animations -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollSmoother.min.js"></script>
+  <script>
+  window.addEventListener("load", () => { 
+    gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
+
+    // Enable smooth scrolling
+    ScrollSmoother.create({
+      wrapper: "#smooth-wrapper",
+      content: "#smooth-content",
+      smooth: 3, // lower = more responsive, higher = smoother
+      normalizeScroll: true,
+      onUpdate(self) {
+        // console.log(self);
+      },
+      onStop() {
+        console.log("Scrolling finished!");
+      },
+      effects: true // allows data-speed animations
+    });
+
+    // Optional: animate sections as they enter view
+    gsap.utils.toArray("section").forEach(section => {
+      if(section.id == 'home'){return;}
+      console.log();
+      gsap.from(section, {
+        opacity: 0,
+        y: 80,
+        duration: 1,
+        scrollTrigger: {
+          trigger: section,
+          start: "top 80%",
+          toggleActions: "play none none reverse"
+        }
+      });
+    });
+
+    // // Footer reveal animation
+    // gsap.from("footer", {
+    //   yPercent: 20,
+    //   opacity: 0,
+    //   ease: "power3.out",
+    //   scrollTrigger: {
+    //     trigger: "footer",
+    //     start: "top 90%",
+    //     toggleActions: "play none none reverse"
+    //   }
+    // });
+
+  });
+  </script>
+
+</body>
+</html>

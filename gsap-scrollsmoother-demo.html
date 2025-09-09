@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScrollSmoother Full Demo</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollSmoother.min.js"></script>
+  <style>
+    * {
+  cursor: none !important;
+}
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: white;
+      overflow: hidden; /* Required for ScrollSmoother */
+    }
+    .smooth-wrapper {
+      height: 100%;
+      overflow: hidden;
+    }
+    .smooth-content {
+      position: relative;
+    }
+    section {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      position: relative;
+    }
+    .panel {
+      background: #222;
+    }
+    .parallax {
+      position: absolute;
+      font-size: 2rem;
+      opacity: 0.7;
+    }
+    .btns {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 100;
+    }
+    .btns button {
+      background: #fff;
+      color: #000;
+      border: none;
+      padding: 8px 12px;
+      cursor: pointer;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    input {
+      display: block;
+      margin: 10px auto;
+      padding: 6px;
+      border-radius: 4px;
+      border: none;
+      text-align: center;
+      font-size: 1rem;
+    }
+    #velocity {
+      position: fixed;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(0,0,0,0.7);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      z-index: 100;
+    }
+
+    .cursor-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: black;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor-dot"></div>
+
+  <!-- ScrollSmoother Wrapper + Content -->
+  <div class="smooth-wrapper">
+    <div class="smooth-content">
+
+      <!-- Section 1 -->
+      <section class="panel" style="background:#ff4d4d">
+        Welcome to ScrollSmoother 🚀
+        <div class="parallax" data-speed="1" style="top:20%; left:10%;">Slow Parallax</div>
+        <div class="parallax" data-speed="clamp(2)" style="bottom:20%; right:10%;">Fast Parallax</div>
+      </section>
+
+      <!-- Section 2 -->
+      <section class="panel" style="background:#4d79ff">
+        Scroll Down ⬇️
+        <div class="parallax" data-speed="2" data-lag="0" style="top:30%; right:15%;">
+          Laggy Parallax
+        </div>
+      </section>
+
+      <!-- Section 3 - Form focus demo -->
+      <section class="panel" style="background:#33cc33; flex-direction: column;">
+        <div>Focus Input (onFocusIn test)</div>
+        <input type="text" placeholder="Focus me!" />
+      </section>
+
+      <!-- Section 4 - Scroll lock test -->
+      <section class="panel" style="background:#ffcc00; flex-direction: column;">
+        <div>Scroll Lock Demo</div>
+        <button id="togglePause">Pause Scroll</button>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Buttons to control scroll -->
+  <div class="btns">
+    <button onclick="smoother.scrollTo('top', true)">Scroll to Top</button>
+    <button onclick="smoother.scrollTo('.panel:nth-child(2)', true)">Scroll to Section 2</button>
+    <button onclick="smoother.scrollTop(smoother.scrollTop() + 200)">Scroll +200px</button>
+    <button onclick="smoother.refresh()">Refresh</button>
+  </div>
+
+  <!-- Velocity Display -->
+  <div id="velocity">Velocity: 0</div>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
+
+    // Create the ScrollSmoother instance
+    const smoother = ScrollSmoother.create({
+      wrapper: ".smooth-wrapper",
+      content: ".smooth-content",
+      smooth: 1.2,          // Smooth scrolling
+      smoothTouch: 0.1,     // Slight smoothing on touch devices
+      ease: "power1.out",  // ← This controls the easing
+      normalizeScroll: true,
+      effects: true,        // Enable data-speed and data-lag
+      autoResize: true,
+      onUpdate: (self) => {
+        // Live scroll velocity display
+        document.getElementById("velocity").textContent =
+          "Velocity: " + self.getVelocity().toFixed(2);
+      },
+      onStop: () => {
+        console.log("Scrolling stopped.");
+      },
+      onFocusIn: (self, event) => {
+        console.log("Focused:", event.target);
+      }
+    });
+
+    // Scroll pause toggle
+    document.getElementById("togglePause").addEventListener("click", () => {
+      const paused = smoother.paused(!smoother.paused());
+      alert(paused ? "Scroll Paused" : "Scroll Resumed");
+    });
+    const cursor = document.querySelector(".cursor-dot");
+
+    window.addEventListener("mousemove", (e) => {
+      gsap.to(cursor, {
+        x: e.clientX,
+        y: e.clientY,
+        duration: 0.5,
+        ease: "power2.out"
+      });
+    });
+  </script>
+
+</body>
+</html>

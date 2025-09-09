@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GSAP ScrollTrigger Visual Demo</title>
+  <style>
+    body { margin: 0; }
+    section { height: 100vh; display: flex; align-items: center; justify-content: center; font-size: 2rem; }
+    .box { width: 200px; height: 200px; background: coral; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+<section style="background:#ddd;">Scroll Down</section>
+
+<section style="background:#fff;">
+  <div class="box">Trigger</div>
+</section>
+
+<section style="background:#ddd;">Keep Scrolling</section>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+// Example with "center center"
+gsap.to(".box", {
+  x: 300,
+  rotation: 360,
+  scrollTrigger: {
+    trigger: ".box",
+    start: "center center",  // change this to "top bottom" to see the difference
+    end: "+=2000",
+    markers: true,           // shows start & end visually
+    pin: true,
+    scrub: true              // smooth bind with scroll
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horizontal + Vertical Scroll</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Observer.min.js"></script>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      overflow: hidden; /* we hijack scroll completely */
+      font-family: sans-serif;
+    }
+
+    .wrapper {
+      display: flex;
+      height: 100vh;
+      will-change: transform;
+    }
+
+    .slide {
+      min-width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: white;
+      font-weight: bold;
+    }
+
+    .slide:nth-child(1) { background: #ff595e; }
+    .slide:nth-child(2) { background: #1982c4; }
+    .slide:nth-child(3) { background: #6a4c93; }
+    .slide:nth-child(4) { background: #ffca3a; }
+
+    /* Vertical content inside Slide 3 */
+    .vertical-container {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      transition: transform 0.3s ease;
+    }
+
+    .vertical-item {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 2rem;
+      border-radius: 1rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrapper" id="wrapper">
+  <section class="slide">Slide 1</section>
+  <section class="slide">Slide 2</section>
+
+  <section class="slide" id="vertical-slide">
+    <div class="vertical-container" id="vertical-container">
+      <div class="vertical-item">Detail 1</div>
+      <div class="vertical-item">Detail 2</div>
+      <div class="vertical-item">Detail 3</div>
+      <div class="vertical-item">Detail 4</div>
+    </div>
+  </section>
+
+  <section class="slide">Slide 4</section>
+</div>
+
+<script>
+  gsap.registerPlugin(Observer);
+
+  const wrapper = document.getElementById("wrapper");
+  const verticalContainer = document.getElementById("vertical-container");
+  const verticalItems = Array.from(verticalContainer.children);
+
+  let scrollDelta = 0;
+  let verticalIndex = 0;
+  let verticalMode = false; // whether we are locked in vertical scrolling
+  let animating = false;
+
+  // Set wrapper width (for horizontal track)
+  gsap.set(wrapper, { width: window.innerWidth * 4 });
+
+  function goHorizontal() {
+    gsap.to(wrapper, {
+      x: -scrollDelta,
+      duration: 2,
+      ease: "power4.out",
+      overwrite: "auto"
+    });
+  }
+
+  function goVertical(index) {
+    animating = true;
+    gsap.to(verticalContainer, {
+      y: -(index * window.innerHeight * 0.6),
+      duration: 2,
+      ease: "power2.out",
+      onComplete: () => {animating = false; verticalMode = false; enableObserverById("horizontal");}
+    });
+  }
+
+  function enableObserverById(id) {
+    const obs = Observer.getAll().find(o => o.id === id);
+    if (obs) obs.enable();
+  }
+
+  function disableObserverById(id) {
+    const obs = Observer.getAll().find(o => o.id === id);
+    if (obs) obs.disable();
+  }
+
+  // function enableHorizontal() {
+  //   verticalMode = false;
+  //   Observer.getAll().forEach(obs => obs.enable());
+  // }
+
+  // function disableHorizontal() {
+  //   verticalMode = true;
+  //   Observer.getAll().forEach(obs => obs.disable());
+  // }
+
+  // Horizontal scroll observer
+  const horizontalObserver = Observer.create({
+    type: "wheel,touch,pointer",
+    onChangeX(self) {
+      // console.log("on x value change from horizontal");
+      scrollDelta += -self.deltaX;
+      scrollDelta = gsap.utils.clamp(0, window.innerWidth * 3, scrollDelta);
+
+      if (!verticalMode) goHorizontal();
+
+      // When reaching slide 3, lock horizontal
+      if (scrollDelta >= window.innerWidth * 2 && !verticalMode) {
+        scrollDelta = window.innerWidth * 2;
+        goHorizontal();
+        verticalMode = true;
+        disableObserverById('horizontal');
+        
+      }
+    },
+    onChangeY(self) {
+      // console.log("on y value change from horizontal");
+      scrollDelta += self.deltaY;
+      scrollDelta = gsap.utils.clamp(0, window.innerWidth * 3, scrollDelta);
+
+      if (!verticalMode) goHorizontal();
+
+      if (scrollDelta >= window.innerWidth * 2 && !verticalMode) {
+        scrollDelta = window.innerWidth * 2;
+        goHorizontal();
+        verticalMode = true;
+        disableObserverById('horizontal');
+      }
+    }
+  });
+  
+  horizontalObserver.id = "horizontal";
+  
+  // Vertical scrolling while locked in slide 3
+  const verticalObserver = Observer.create({
+    type: "wheel,touch,pointer",
+    onChangeY(self) {
+      if (!verticalMode || animating) return;
+      
+      if (self.deltaY > 0) {
+        if (verticalIndex < verticalItems.length - 1) {
+          verticalIndex++;
+          goVertical(verticalIndex);
+        } else {
+          // Finished last detail => re-enable horizontal
+          enableObserverById("horizontal");
+        }
+      } else {
+        if (verticalIndex > 0) {
+          verticalIndex--;
+          goVertical(verticalIndex);
+        } else {
+          // Back to top => resume horizontal
+          enableObserverById("horizontal");
+        }
+      }
+      console.log(!verticalMode || animating);
+    }
+  });
+
+  verticalObserver.id = "vertical";
+
+  window.addEventListener("resize", () => {
+    gsap.set(wrapper, { width: window.innerWidth * 4 });
+    scrollDelta = 0;
+    goHorizontal();
+  });
+</script>
+</body>
+</html>

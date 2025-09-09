@@ -152,111 +152,210 @@
   <!-- GSAP -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
     <script>
-        const slider = document.getElementById("slider");
-        let currentX = 0;
-        let targetX = 0;
-        let speed = 0.04;
+const slider = document.getElementById("slider");
+const targetSection = document.getElementById("models-section");
+const modelsSlider = document.getElementById("models-slider");
+const modelBoxes = modelsSlider.children;
 
-        const targetSection = document.getElementById("models-section"); // 👈 Change ID if needed
+let currentX = 0;
+let targetX = 0;
+let speed = 0.08;
 
-        let modelsActive = false;
+let scrollMode = "horizontal"; // "horizontal" | "vertical"
+let verticalIndex = 0;
+let verticalExited = false;
+let isAnimatingVertical = false;
 
-        function checkTargetSection() {
-            const left = targetSection.offsetLeft;
-            const right = left + targetSection.offsetWidth;
+// --- CALCULATE SECTION OFFSET ---
+let sectionLeft = targetSection.offsetLeft;
+let sectionWidth = targetSection.offsetWidth;
 
-            // Check if whole section is fully in view
-            const isFullyVisible = currentX >= left && (currentX + window.innerWidth) >= right;
+window.addEventListener("resize", () => {
+  sectionLeft = targetSection.offsetLeft;
+  sectionWidth = targetSection.offsetWidth;
+  clampTarget();
+});
 
-            if (isFullyVisible && !modelsActive) {
-                modelsActive = true;
-                console.log("✅ Models section is fully visible!");
-            } else if (!isFullyVisible && modelsActive) {
-                modelsActive = false;
-                console.log("⛔ Left models section");
-            }
-        }
+function clampTarget() {
+  const maxScroll = slider.scrollWidth - window.innerWidth;
+  targetX = Math.max(0, Math.min(targetX, maxScroll));
+}
 
-        // --- DRAGGING STATE ---
-        let isDragging = false;
-        let startX = 0;
-        let startTargetX = 0;
+// --- SCROLL EVENT (WHEEL) ---
+window.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  const delta = e.deltaY;
 
-        // Capture wheel scroll
-        window.addEventListener("wheel", (e) => {
-            targetX += e.deltaY;
-            clampTarget();
-        });
+  if (scrollMode === "horizontal") {
+    targetX += delta;
+    clampTarget();
+    startAnimation();
+  } else {
+    handleVerticalScroll(delta);
+  }
+}, { passive: false });
 
-        // Smooth animation loop
-        function animate() {
-            currentX += (targetX - currentX) * speed;
-            gsap.set(slider, { x: -currentX });
+// --- ANIMATION LOOP (RUN ONLY WHEN NEEDED) ---
+let animating = false;
+function startAnimation() {
+  if (!animating) {
+    animating = true;
+    requestAnimationFrame(animate);
+  }
+}
 
-            checkTargetSection(); // 👈 check only this section
+function animate() {
+  const prevX = currentX;
+  currentX += (targetX - currentX) * speed;
+  gsap.set(slider, { x: -currentX });
 
-            requestAnimationFrame(animate);
-        }
-        animate();
+  checkSectionSnap();
 
-        // --- DRAG EVENTS ---
-        slider.addEventListener("mousedown", (e) => {
-            isDragging = true;
-            startX = e.clientX;
-            startTargetX = targetX;
-            slider.style.cursor = "grabbing";
-        });
+  if (Math.abs(targetX - currentX) > 0.3) {
+    requestAnimationFrame(animate);
+  } else {
+    animating = false;
+  }
+}
 
-        window.addEventListener("mousemove", (e) => {
-            if (!isDragging) return;
-            const delta = e.clientX - startX;
-            targetX = startTargetX - delta; // subtract for natural drag feel
-            clampTarget();
-        });
+// --- CHECK SECTION SNAP ---
+function checkSectionSnap() {
+  const distance = Math.abs(currentX - sectionLeft);
 
-        window.addEventListener("mouseup", () => {
-            isDragging = false;
-            slider.style.cursor = "grab";
-        });
+  if (scrollMode === "horizontal" && distance < 50 && !verticalExited) {
+    // Snap immediately & lock horizontal scroll
+    currentX = sectionLeft;
+    targetX = sectionLeft;
+    scrollMode = "vertical";
+    gsap.set(slider, { x: -currentX });
+    console.log("🔒 Entered vertical mode");
+  }
 
-        // --- TOUCH SUPPORT (for mobile) ---
-        slider.addEventListener("touchstart", (e) => {
-            isDragging = true;
-            startX = e.touches[0].clientX;
-            startTargetX = targetX;
-        });
+  if (verticalExited && distance > 120) {
+    verticalExited = false;
+  }
+}
 
-        window.addEventListener("touchmove", (e) => {
-            if (!isDragging) return;
-            const delta = e.touches[0].clientX - startX;
-            targetX = startTargetX - delta;
-            clampTarget();
-        });
+// --- VERTICAL SCROLL HANDLER ---
+function handleVerticalScroll(deltaY) {
+  if (isAnimatingVertical) return;
 
-        window.addEventListener("touchend", () => {
-            isDragging = false;
-        });
+  if (deltaY > 0 && verticalIndex < modelBoxes.length - 1) {
+    verticalIndex++;
+  } else if (deltaY < 0 && verticalIndex > 0) {
+    verticalIndex--;
+  } else if (deltaY < 0 && verticalIndex === 0) {
+    // Exit vertical mode and go back horizontally
+    scrollMode = "horizontal";
+    verticalExited = true;
+    targetX -= 60; // stronger backward nudge
+    clampTarget();
+    startAnimation();
+    gsap.set(modelsSlider, { opacity: 0.1 });
+    console.log("↩️ Exited vertical mode - back to horizontal");
+    return;
+  }
 
-        // Menu navigation
-        document.querySelectorAll("nav a").forEach((link) => {
-            link.addEventListener("click", (e) => {
-            e.preventDefault();
-            const index = Number(link.dataset.slide);
-            const sectionWidth = window.innerWidth;
-            targetX = index * sectionWidth;
-            clampTarget();
-            });
-        });
+  isAnimatingVertical = true;
 
-        // Adjust position when window resizes
-        window.addEventListener("resize", () => {
-            clampTarget();
-        });
+  // Duration based on scroll velocity (fast scroll = faster animation)
+  const duration = Math.max(0.3, Math.min(1, Math.abs(deltaY) / 800));
 
-        function clampTarget() {
-            const maxScroll = slider.scrollWidth - window.innerWidth;
-            targetX = Math.max(0, Math.min(targetX, maxScroll));
-        }
-    </script>
+  gsap.to(modelsSlider, {
+    y: -verticalIndex * modelBoxes[0].offsetHeight,
+    opacity: 1,
+    duration,
+    ease: "power4.inOut",
+    onUpdate: () => {
+      for (let i = 0; i < modelBoxes.length; i++) {
+        const box = modelBoxes[i];
+        const offset = Math.abs(i - verticalIndex);
+        gsap.set(box, { opacity: offset === 0 ? 1 : 0.4 });
+      }
+    },
+    onComplete: () => {
+      isAnimatingVertical = false;
+      if (verticalIndex === modelBoxes.length - 1 && deltaY > 0) {
+        scrollMode = "horizontal";
+        verticalExited = true;
+        targetX += 60;
+        clampTarget();
+        startAnimation();
+        console.log("✅ Finished models, resuming horizontal scroll");
+      }
+    }
+  });
+}
+
+// --- TOUCH SUPPORT ---
+let touchStartX = 0, touchStartY = 0;
+slider.addEventListener("touchstart", (e) => {
+  const t = e.touches[0];
+  touchStartX = t.clientX;
+  touchStartY = t.clientY;
+});
+
+slider.addEventListener("touchmove", (e) => {
+  e.preventDefault();
+  const t = e.touches[0];
+  const dx = t.clientX - touchStartX;
+  const dy = t.clientY - touchStartY;
+
+  if (scrollMode === "horizontal" && Math.abs(dx) > Math.abs(dy)) {
+    targetX -= dx * 2;
+    touchStartX = t.clientX;
+    clampTarget();
+    startAnimation();
+  } else if (scrollMode === "vertical" && Math.abs(dy) > Math.abs(dx)) {
+    handleVerticalScroll(-dy * 2);
+    touchStartY = t.clientY;
+  }
+}, { passive: false });
+
+// --- DRAGGING (DESKTOP) ---
+let isDragging = false;
+let startX = 0;
+let startTargetX = 0;
+
+slider.addEventListener("mousedown", (e) => {
+  if (scrollMode !== "horizontal") return;
+  isDragging = true;
+  startX = e.clientX;
+  startTargetX = targetX;
+  slider.style.cursor = "grabbing";
+});
+
+window.addEventListener("mousemove", (e) => {
+  if (!isDragging || scrollMode !== "horizontal") return;
+  const delta = e.clientX - startX;
+  targetX = startTargetX - delta;
+  clampTarget();
+  startAnimation();
+});
+
+window.addEventListener("mouseup", () => {
+  isDragging = false;
+  slider.style.cursor = "grab";
+});
+
+// --- NAV LINKS ---
+document.querySelectorAll("nav a").forEach((link) => {
+  link.addEventListener("click", (e) => {
+    e.preventDefault();
+    const index = Number(link.dataset.slide);
+    const sectionWidth = window.innerWidth;
+    targetX = index * sectionWidth;
+    clampTarget();
+    startAnimation();
+
+    scrollMode = "horizontal";
+    verticalIndex = 0;
+    verticalExited = false;
+    gsap.set(modelsSlider, { y: 0, opacity: 0.1 });
+  });
+});
+</script>
+
+
 </body>
 </html>

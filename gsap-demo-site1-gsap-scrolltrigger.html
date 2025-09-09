@@ -9,7 +9,6 @@
     html, body {
       margin: 0;
       padding: 0;
-      /* overflow: hidden; Hide native scroll */
       height: 100%;
     }
     .main-header{
@@ -29,7 +28,6 @@
         height: 100vh;
         width: 100%;
         will-change: transform;
-        transform: translate3d(0, 0, 0);
     }
     section {    
         height: 100vh;
@@ -66,7 +64,7 @@
     </button>
     <nav id="menu" class="hidden absolute top-16 right-4 bg-white shadow-lg rounded-md flex-col space-y-2 p-4 md:flex md:static md:flex-row md:space-y-0 md:space-x-6">
       <a data-slide="0" href="#home" class="hover:text-red-500">Home</a>
-      <a data-slide="1" href="#about-us" class="hover:text-red-500">About</a>
+      <a data-slide="1" href="#about" class="hover:text-red-500">About</a>
       <a data-slide="2" href="#models" class="hover:text-red-500">Models</a>
       <a data-slide="3" href="#gallery" class="hover:text-red-500">Gallery</a>
       <a data-slide="4" href="#reviews" class="hover:text-red-500">Reviews</a>
@@ -74,7 +72,7 @@
     </nav>
   </header>
 
-  <div class="all-sections-slider" id="section-slider">
+  <div class="all-sections-slider" id="slider">
     <!-- SECTIONS -->
     <section class="flex items-center justify-center bg-gradient-to-r from-red-500 to-orange-500 text-white text-5xl font-bold" id="home">
         Welcome to CarShow!
@@ -87,7 +85,7 @@
         </p>
     </section>
 
-    <section class="relative px-6 bg-gray-200" id="models">
+    <section class="relative px-6 bg-gray-200" id="models-section">
         <div class="flex flex-col max-w-md car-model-content">
             <h2 class="text-4xl font-bold mb-4">Our Models</h2>
             <p class="max-w-xl text-lg">
@@ -118,7 +116,7 @@
         </div>
     </section>
 
-    <section class="flex flex-col items-center justify-center px-6 bg-gray-100" id="review">
+    <section class="flex flex-col items-center justify-center px-6 bg-gray-100" id="reviews">
         <h2 class="text-4xl font-bold mb-4">Customer Reviews</h2>
         <blockquote class="italic max-w-lg text-lg">
         "Best car buying experience ever! The staff was friendly, and the cars are top-notch."
@@ -151,65 +149,58 @@
   </script>
 
   <!-- GSAP -->
-   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js"></script>
 
 <script>
 window.addEventListener("load", () => {
   gsap.registerPlugin(ScrollTrigger);
 
-  const sections = gsap.utils.toArray(".all-sections-slider section");
-  const modelsSection = document.querySelector("#models");
-  const totalScrollDistance = sections.length * window.innerWidth - window.innerWidth;
+  const sections = gsap.utils.toArray("#slider > section");
+  const modelsSlider = document.getElementById("models-slider");
+  const modelBoxes = gsap.utils.toArray("#models-slider > div");
 
-  // Horizontal scroll
-  const horizontalTrigger = ScrollTrigger.create({
-    trigger: ".all-sections-slider",
-    start: "top top",
-    end: () => "+=" + totalScrollDistance,
-    scrub: 2,
-    pin: true,
-    anticipatePin: 1,
-    invalidateOnRefresh: true,
-    animation: gsap.to(".all-sections-slider", {
-      x: () => -(totalScrollDistance),
-      ease: "none"
-    })
+  // --- 1️⃣ HORIZONTAL SCROLL ---
+  const horizontalTimeline = gsap.timeline({
+    scrollTrigger: {
+      trigger: "#slider",
+      start: "top top",
+      end: () => "+=" + (sections.length * window.innerWidth),
+      pin: true,
+      scrub: true,
+      anticipatePin: 1
+    }
   });
 
-  // Timeline without worrying about absolute durations
-  const modelsTimeline = gsap.timeline()
-    .to("#models-slider", {
-      opacity: 1,
-      ease: "power2.out"
-    })
-    .to("#models-slider", {
-      scale: 1.1,
-      x: -50,
-      y: -30,
-      ease: "power3.out"
-    })
-    .from("#models-slider > div", {
-      opacity: 1,
-      y: 50,
-      stagger: 0.15,
-      ease: "power2.out"
-    }, "<"); // "<" means start together with previous tween
+  horizontalTimeline.to("#slider", {
+    xPercent: -100 * (sections.length - 1),
+    ease: "none"
+  });
 
-  // ScrollTrigger to scrub timeline
+  // --- 2️⃣ VERTICAL MODELS SCROLL ---
+  // This creates a "fake" tall scroll area inside models section.
+  const modelsTimeline = gsap.timeline({
+    defaults: { ease: "none" }
+  });
+
+  // Animate Y so we scroll through all model boxes
+  modelsTimeline.to(modelsSlider, {
+    y: () => -(modelBoxes.length - 1) * modelBoxes[0].offsetHeight
+  });
+
   ScrollTrigger.create({
-    trigger: modelsSection,
-    containerAnimation: horizontalTrigger.animation,
-    start: "left left",       // Wait until section fully hits viewport
-    end: "+=200%",            // More scroll space = smoother animation
-    pin: true,                // Keep section pinned during scroll
-    scrub: true,              // <-- MAGIC: ties progress to scroll
+    trigger: "#models-section",
+    containerAnimation: horizontalTimeline, // pause horizontal while pinned
+    start: "left center",
+    end: () => "+=" + modelBoxes.length * window.innerHeight, // length of vertical scroll
+    pin: true,
+    scrub: true,
     animation: modelsTimeline,
-    onEnter: () => horizontalTrigger.disable(false),
-    onLeave: () => horizontalTrigger.enable(false),
-    onEnterBack: () => horizontalTrigger.disable(false),
-    onLeaveBack: () => horizontalTrigger.enable(false)
+    onEnter: () => gsap.to(modelsSlider, { opacity: 1, duration: 0.5 }),
+    onLeave: () => gsap.to(modelsSlider, { opacity: 0.1, duration: 0.5 }),
+    onLeaveBack: () => gsap.to(modelsSlider, { opacity: 0.1, duration: 0.5 })
   });
+
 });
 </script>
 
