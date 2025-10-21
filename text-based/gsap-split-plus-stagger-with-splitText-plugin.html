@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GSAP SplitText Example</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <!-- SplitText plugin (Club GreenSock) -->
+  <script src="https://assets.codepen.io/16327/SplitText3.min.js"></script>
+  <style>
+    body {
+      display:flex; flex-direction:column; justify-content:center; align-items:center;
+      height:100vh; background:#111; color:#0f0; font-family:monospace; font-size:2rem;
+      line-height:2.5rem; text-align:center;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="charText">CHARACTER SPLIT</h1>
+  <h1 id="wordText">WORD SPLIT ANIMATION</h1>
+  <h1 id="lineText">LINE ONE<br>LINE TWO<br>LINE THREE</h1>
+
+<script>
+  /*** CHARACTER SPLIT ***/
+  const charSplit = new SplitText("#charText", {type:"chars"});
+  gsap.from(charSplit.chars, {opacity:0, y:-20, duration:0.5, stagger:0.05, ease:"power2.out"});
+
+  /*** WORD SPLIT ***/
+  const wordSplit = new SplitText("#wordText", {type:"words"});
+  gsap.from(wordSplit.words, {opacity:0, y:-20, duration:0.6, stagger:0.3, ease:"power3.out"});
+
+  /*** LINE SPLIT ***/
+  const lineSplit = new SplitText("#lineText", {type:"lines"});
+  gsap.from(lineSplit.lines, {opacity:0, y:40, duration:0.8, stagger:0.4, ease:"power2.out"});
+
+</script>
+</body>
+</html>

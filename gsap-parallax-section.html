@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact + Overlapping Parallax (fixed)</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <style>
+    
+    /* Preloader full screen overlay */
+    #preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #ffffff; /* change to match your site background */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999; /* stays on top */
+    }
+
+    /* Loader animation (spinner) */
+    .loader {
+      width: 50px;
+      height: 50px;
+      border: 5px solid #ddd;
+      border-top-color: #3498db;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Hide page scroll while loading */
+    body.loading {
+      overflow: hidden;
+    }
+    
+    body { background:#f7f7f8; margin:0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial; }
+    section { height: 100vh; width: 100vw; flex-shrink: 0; }
+    section { position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .cover-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform:translate3d(0,0,0); will-change: transform; }
+    .bg-overlay { position:absolute; inset:0; background:rgba(0,0,0,0.35); z-index:1; }
+    .card { position:relative; z-index:2; max-width:760px; width:100%; padding:2.25rem; border-radius:14px; backdrop-filter: blur(6px); }
+    .contact-name { font-weight:800; font-size:1.8rem; margin-top:0.5rem; margin-bottom:1rem; }
+    .big-text {
+      font-weight:900;
+      font-size: clamp(48px, 12vw, 160px);
+      line-height:0.9;
+      letter-spacing:-1px;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      text-align:center;
+      margin:0;
+      padding:0 1rem;
+      background-size: cover;
+      background-position: 50% 30%;
+      z-index: 5;
+      will-change: transform, background-position;
+    }
+
+    /* STACK wrapper */
+    #stack { position: relative; overflow: visible; }
+
+    /* parallax will be absolutely positioned inside the stack so it sits *on top* of contact */
+    #parallax { position: absolute; left:0; width:100%; z-index: 50; pointer-events: none; }
+
+    footer { padding:2rem; text-align:center; background:#0f1724; color:#fff; }
+  </style>
+</head>
+<body>
+
+  <!-- WRAPPER that will be pinned -->
+  <div id="stack">
+    <!-- ====== Contact Section ====== -->
+    <section id="contact" class="h-[60vh]">
+      <img id="contact-bg" class="cover-img" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80" alt="Contact background">
+      <div class="bg-overlay" aria-hidden="true"></div>
+
+      <div class="card bg-black/60 text-white mx-6">
+        <p class="text-lg">Contact us today to get a free consultation and start your next project with confidence.</p>
+        <div class="contact-name">Let's Build Something Great</div>
+        <button id="contact-btn" class="px-6 py-3 rounded-full bg-white text-black font-semibold hover:opacity-95">Contact Us</button>
+      </div>
+    </section>
+
+    <!-- ====== Overlapping Parallax Text Section ======
+         This is absolutely positioned inside #stack so it can overlap contact. -->
+    <section id="parallax" class="h-[90vh]">
+      <h1 id="parallax-text" class="big-text"
+          style="background-image: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80');">
+        TURNING IDEAS INTO IMPACTFUL DIGITAL REALITIES
+      </h1>
+    </section>
+  </div>
+
+  <footer>
+    Footer content — your usual footer goes here.
+  </footer>
+
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  // keep a reference to our timeline so we can re-create on resize
+  let stackTL;
+
+  function setupStack() {
+    // kill previous timeline/scrolltrigger if present
+    if (stackTL) {
+      stackTL.scrollTrigger && stackTL.scrollTrigger.kill();
+      stackTL.kill();
+    }
+
+    const stack = document.getElementById('stack');
+    const contact = document.getElementById('contact');
+    const parallax = document.getElementById('parallax');
+    const contactBg = document.getElementById('contact-bg');
+    const parallaxText = document.getElementById('parallax-text');
+
+    // desired overlap in vh (same concept you used earlier). Change this if you want more/less overlap
+    const overlapVH = 18;
+    const overlapPx = Math.round(window.innerHeight * (overlapVH / 100));
+
+    // measure heights (forces layout to compute)
+    const contactH = contact.offsetHeight;
+    const parallaxH = parallax.offsetHeight;
+
+    // position parallax so it sits overlapping the contact section by overlapPx
+    parallax.style.top = (contactH - overlapPx) + "px";
+
+    // total distance the stack needs to be pinned for the parallax to move fully off screen
+    const total = contactH + parallaxH - overlapPx; // px
+
+    // set the stack's height to that total so the pinned area equals the travel distance
+    stack.style.height = total + "px";
+
+    // build a single timeline that: (A) animates contact-bg parallax, (B) animates parallax background-position,
+    // and (C) moves the parallax block up by the full 'total' pixels so it fully clears the viewport.
+    stackTL = gsap.timeline({
+      defaults: {ease: "none"},
+      scrollTrigger: {
+        trigger: stack,
+        start: "clamp(top top)",
+        end: () => "+=" + total, // pin duration equals total px
+        scrub: true,
+        pin: true,        // pin the whole wrapper
+        pinSpacing: false // prevents extra placeholder space
+      }
+    });
+
+    // gentle parallax for contact image while pinned (tweak the % to taste)
+    stackTL.to(contactBg, { yPercent: -18 }, 0);
+
+    // slowly move the clipped background inside the big text
+    stackTL.to(parallaxText, { backgroundPosition: "50% 70%" }, 0);
+
+    // move the whole parallax block upward by 'total' px so it fully clears (this is the key)
+    stackTL.to(parallax, { y: -total + "px" }, 0);
+
+    // refresh so ScrollTrigger picks up sizes
+    ScrollTrigger.refresh();
+  }
+
+  // initialize after load (images have sizes)
+  window.addEventListener('load', setupStack);
+
+  // re-calc on resize (debounce lightly)
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      setupStack();
+    }, 120);
+  });
+</script>
+
+</body>
+</html>

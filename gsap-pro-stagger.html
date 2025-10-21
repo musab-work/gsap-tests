@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GSAP Stagger Absolute Example</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #111;
+      margin: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, 60px);
+      grid-gap: 15px;
+    }
+    .box {
+      width: 60px;
+      height: 60px;
+      background: #4cafef;
+      border-radius: 10px;
+      opacity: 0;
+      transform: scale(0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="grid">
+    <!-- 25 boxes for demo -->
+    <div class="box"></div><div class="box"></div><div class="box"></div><div class="box"></div><div class="box"></div>
+    <div class="box"></div><div class="box"></div><div class="box"></div><div class="box"></div><div class="box"></div>
+    <div class="box"></div><div class="box"></div><div class="box"></div><div class="box"></div><div class="box"></div>
+    <div class="box"></div><div class="box"></div><div class="box"></div><div class="box"></div><div class="box"></div>
+    <div class="box"></div><div class="box"></div><div class="box"></div><div class="box"></div><div class="box"></div>
+  </div>
+
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script>
+    // Animate all boxes with stagger
+    gsap.to(".box", {
+      opacity: 1,
+      scale: 1,
+      y: -50,
+      duration: 1,
+      ease: "power2.out",
+      stagger: {
+        // core properties
+        each: 0.1,        // 0.1s between each element
+        amount: 3,        // total duration spread across 3s
+        from: "center",   // start from center of grid
+        grid: "auto",     // auto-detect grid (5x5 here)
+        axis: "x"         // stagger along x-axis
+      }
+    });
+
+    // Example of custom stagger function (chained after 1st anim)
+    gsap.to(".box", {
+      backgroundColor: "#ff4f81",
+      duration: 0.8,
+      delay: 4, // wait until first stagger finishes
+      stagger: (i, target, list) => {
+        // Custom function: alternate delays for odd/even
+        return i % 2 === 0 ? i * 0.05 : i * 0.15;
+      }
+    });
+  </script>
+
+  
+</body>
+</html>

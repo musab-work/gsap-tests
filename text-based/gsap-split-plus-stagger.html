@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Split + Staggered Animations</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <style>
+    body {
+      background:#111; color:#0f0; font-family:monospace; display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh;
+      font-size:2rem; line-height:2.5rem; text-align:center;
+    }
+    .char, .word, .line {
+      display:inline-block; opacity:0;
+    }
+    .line-wrapper { display:block; overflow:hidden; margin:0.2em 0; }
+  </style>
+</head>
+<body>
+
+  <h1 id="charText">CHARACTER SPLIT</h1>
+  <h1 id="wordText">WORD SPLIT ANIMATION</h1>
+  <div id="lineText">
+    <div>LINE ONE</div>
+    <div>LINE TWO</div>
+    <div>LINE THREE</div>
+  </div>
+
+<script>
+  /*** CHARACTER SPLIT ***/
+  const charEl = document.getElementById("charText");
+  const chars = charEl.textContent.split("");
+  charEl.innerHTML = chars.map(c => `<span class="char">${c}</span>`).join("");
+  gsap.to(".char", {opacity:1, y:0, duration:0.5, y:-20, stagger:0.05, ease:"power2.out"});
+
+  /*** WORD SPLIT ***/
+  const wordEl = document.getElementById("wordText");
+  const words = wordEl.textContent.split(" ");
+  wordEl.innerHTML = words.map(w => `<span class="word">${w} </span>`).join("");
+  gsap.to(".word", {opacity:1, y:0, duration:0.6, y:-20, stagger:0.3, ease:"power3.out"});
+
+  /*** LINE SPLIT ***/
+  const lineEl = document.getElementById("lineText");
+  const lines = lineEl.querySelectorAll("div");
+  lines.forEach(l => l.classList.add("line-wrapper"));
+  gsap.from(".line-wrapper", {opacity:0, y:40, duration:0.8, stagger:0.4, ease:"power2.out"});
+
+</script>
+</body>
+</html>

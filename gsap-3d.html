@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GSAP 3D Flip Example</title>
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: #111;
+      margin: 0;
+    }
+
+    /* The container that applies perspective */
+    .scene {
+      perspective: 800px; /* try lowering to 400px for stronger depth */
+    }
+
+    .card {
+      width: 200px;
+      height: 300px;
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+      transform-style: preserve-3d; /* allow 3D transforms */
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="card">Click Me</div>
+  </div>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script>
+    const card = document.querySelector(".card");
+
+    // Create a GSAP timeline
+    const tl = gsap.timeline({ paused: true });
+
+    tl.to(card, {
+      duration: 1,
+      rotationY: 180,          // rotate around Y axis
+      scaleZ: 1.5,             // scale in Z space (depth)
+      transformOrigin: "right bottom 100px", // pivot from middle
+      ease: "power2.inOut"
+    });
+
+    // Toggle the timeline on click
+    let flipped = false;
+    card.addEventListener("click", () => {
+      flipped ? tl.reverse() : tl.play();
+      flipped = !flipped;
+    });
+  </script>
+</body>
+</html>

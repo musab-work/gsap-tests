@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Construction Projects Showcase</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <style>
+    .project-box {
+      background-size: cover;
+      background-position: center;
+      cursor: pointer;
+      overflow: hidden;
+      border-radius: 0.75rem;
+      display: flex;
+      align-items: flex-end;
+      position: relative;
+      transition: box-shadow 0.3s ease;
+      min-height: 280px;
+    }
+    .project-box:hover {
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+    .info {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      padding: 1rem;
+      transform: translateY(100%);
+    }
+  </style>
+</head>
+<body class="bg-gray-100 flex justify-center items-center p-8 min-h-screen">
+
+  <section class="w-full max-w-7xl flex gap-4 h-[320px]">
+    <div class="project-box flex-1" style="background-image: url('https://picsum.photos/id/1050/800/600');">
+      <div class="info">
+        <h3 class="text-xl font-semibold">Skyline Tower</h3>
+        <p class="text-sm">A 45-story mixed-use building completed in 2024.</p>
+      </div>
+    </div>
+    <div class="project-box flex-1" style="background-image: url('https://picsum.photos/id/1040/800/600');">
+      <div class="info">
+        <h3 class="text-xl font-semibold">Oceanview Mall</h3>
+        <p class="text-sm">Luxury shopping complex finished in 2023.</p>
+      </div>
+    </div>
+    <div class="project-box flex-1" style="background-image: url('https://picsum.photos/id/1032/800/600');">
+      <div class="info">
+        <h3 class="text-xl font-semibold">Mountain Villa</h3>
+        <p class="text-sm">Exclusive villa retreat completed in 2022.</p>
+      </div>
+    </div>
+    <div class="project-box flex-1" style="background-image: url('https://picsum.photos/id/1020/800/600');">
+      <div class="info">
+        <h3 class="text-xl font-semibold">Riverfront Offices</h3>
+        <p class="text-sm">Modern office pods built in 2025.</p>
+      </div>
+    </div>
+    <div class="project-box flex-1" style="background-image: url('https://picsum.photos/id/1010/800/600');">
+      <div class="info">
+        <h3 class="text-xl font-semibold">Urban Eco Park</h3>
+        <p class="text-sm">Sustainable green space launched in 2024.</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const boxes = document.querySelectorAll(".project-box");
+
+    boxes.forEach((box) => {
+      box.addEventListener("mouseenter", () => {
+        boxes.forEach((b) => {
+          if (b === box) {
+            gsap.to(b, { flex: 4, duration: 0.5, ease: "power2.out" });
+            gsap.to(b.querySelector(".info"), { y: '0%', duration: 0.4, ease: "power2.out" });
+          } else {
+            gsap.to(b, { flex: 1, duration: 0.5, ease: "power2.out" });
+            gsap.to(b.querySelector(".info"), { y: '100%', duration: 0.4, ease: "power2.out" });
+          }
+        });
+      });
+
+      box.addEventListener("mouseleave", () => {
+        boxes.forEach((b) => {
+          gsap.to(b, { flex: 1, duration: 0.5, ease: "power2.out" });
+          gsap.to(b.querySelector(".info"), { y: '100%', duration: 0.4, ease: "power2.out" });
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GSAP to, from, fromTo Example</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <style>
+    body {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      height: 100vh;
+      background: #f4f4f4;
+      margin: 0;
+    }
+    .box {
+      width: 100px;
+      height: 100px;
+      background: #3498db;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-weight: bold;
+      border-radius: 10px;
+      transform: translateX(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <section id="pricing">
+  <div class="priceCard">Basic</div>
+  <div class="priceCard">Pro</div>
+  <div class="priceCard">Enterprise</div>
+</section>
+
+<style>
+  .priceCard { display:inline-block; width:120px; height:150px; margin:10px; background:#ddd; display:flex; align-items:center; justify-content:center; }
+</style>
+
+<script>
+  document.querySelectorAll(".priceCard").forEach(card => {
+    card.addEventListener("mouseenter", () => gsap.to(card, { y: -20, scale: 1.1, duration: 0.4 }));
+    card.addEventListener("mouseleave", () => gsap.to(card, { y: 0, scale: 1, duration: 0.4 }));
+  });
+</script>
+<section id="hero2">
+  <h1 class="word">Creative</h1>
+  <h1 class="word">GSAP</h1>
+  <h1 class="word">Animations</h1>
+</section>
+
+<script>
+  gsap.from(".word", {
+    y: -200,
+    opacity: 0,
+    duration: 1,
+    ease: "bounce",
+    stagger: 0.3
+  });
+</script>
+
+
+</body>
+</html>

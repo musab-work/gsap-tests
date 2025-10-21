@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Typing Effect</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <style>
+    body { 
+      display:flex; justify-content:center; align-items:center; 
+      height:100vh; background:#111; color:#0f0; font-family:monospace; 
+      font-size:2rem; 
+    }
+    .letter { opacity:0; display:inline-block; }
+  </style>
+</head>
+<body>
+  <h1 id="text">HELLO WORLD</h1>
+
+  <script>
+    const el = document.getElementById("text");
+    const letters = el.textContent.split("");
+    el.innerHTML = letters.map(ch => `<span class="letter">${ch}</span>`).join("");
+
+    gsap.to(".letter", {
+      opacity: 1,
+      duration: 0.1,
+      stagger: 0.1,
+      ease: "power1.inOut"
+    });
+  </script>
+</body>
+</html>

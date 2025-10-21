@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Line Reveal Animation</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <style>
+    body {
+      display:flex; justify-content:center; align-items:center;
+      height:100vh; background:#111; font-family:sans-serif; color:#0f0;
+      font-size:3rem;
+    }
+    .line-wrapper {
+      display:inline-block;
+      overflow:hidden; /* important for clipping */
+    }
+    .line {
+      display:inline-block;
+      transform-origin:left; /* for scaleX reveal from left */
+    }
+  </style>
+</head>
+<body>
+  <div class="line-wrapper">
+    <span class="line">REVEAL ME</span>
+  </div>
+
+  <script>
+    gsap.from(".line", {
+      scaleX: 0,       // start hidden
+      duration: 1.2,
+      ease: "power2.out"
+    });
+  </script>
+</body>
+</html>

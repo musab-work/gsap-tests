@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GSAP Text Plugins Demo</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/TextPlugin.min.js"></script>
+<script src="https://assets.codepen.io/16327/SplitText3.min.js"></script>
+<script src="https://assets.codepen.io/16327/ScrambleTextPlugin3.min.js"></script>
+<style>
+  body {
+    background:#111; color:#0f0; font-family:monospace;
+    display:flex; flex-direction:column; align-items:center; gap:2rem; padding:2rem;
+  }
+  .text-box { font-size:2rem; min-height:2.5em; }
+  h1{ font-size: 50px;}
+</style>
+</head>
+<body>
+
+<h1>TextPlugin Examples</h1>
+<div class="text-box" id="tp1">Hello</div>
+<div class="text-box" id="tp2">GSAP</div>
+<div class="text-box" id="tp3">Typewriter</div>
+<div class="text-box" id="tp4">Morphing</div>
+<div class="text-box" id="tp5">Animation</div>
+
+<h1>SplitText Examples</h1>
+<div class="text-box" id="st1">Characters Split</div>
+<div class="text-box" id="st2">Word Split Example</div>
+<div class="text-box" id="st3">Line One<br>Line Two<br>Line Three</div>
+<div class="text-box" id="st4">Wave Effect Text</div>
+<div class="text-box" id="st5">Staggered Fade</div>
+
+<h1>ScrambleTextPlugin Examples</h1>
+<div class="text-box" id="sc1">HELLO</div>
+<div class="text-box" id="sc2">WORLD</div>
+<div class="text-box" id="sc3">GSAP</div>
+<div class="text-box" id="sc4">SCRAMBLE</div>
+<div class="text-box" id="sc5">TEXT</div>
+
+<script>
+  gsap.registerPlugin(TextPlugin, ScrambleTextPlugin);
+
+  // ===================== TextPlugin =====================
+  const tpTexts = ["Hello GSAP!", "Animating Text", "Typewriter Effect", "Morphing Words", "Smooth Tween"];
+  ["tp1","tp2","tp3","tp4","tp5"].forEach((id,i)=>{
+    gsap.to(`#${id}`, {duration:2, text:tpTexts[i], ease:"none", delay:i*0.5});
+  });
+
+  // ===================== SplitText =====================
+  // Example 1: chars
+  let split1 = new SplitText("#st1",{type:"chars"});
+  gsap.from(split1.chars,{opacity:0, y:30, stagger:0.05, duration:0.6, ease:"power2.out"});
+
+  // Example 2: words
+  let split2 = new SplitText("#st2",{type:"words"});
+  gsap.from(split2.words,{opacity:0, y:20, stagger:0.3, duration:0.7, ease:"power3.out"});
+
+  // Example 3: lines
+  let split3 = new SplitText("#st3",{type:"lines"});
+  gsap.from(split3.lines,{opacity:0, y:40, stagger:0.4, duration:0.8, ease:"power2.out"});
+
+  // Example 4: wave effect (chars)
+  let split4 = new SplitText("#st4",{type:"chars"});
+  gsap.fromTo(split4.chars,
+    {y:0},
+    {y:-20, repeat:-1, yoyo:true, duration:0.5, stagger:{each:0.1, repeat:-1}}
+  );
+
+  // Example 5: stagger fade (words)
+  let split5 = new SplitText("#st5",{type:"words"});
+  gsap.from(split5.words,{opacity:0, stagger:0.2, y:20, duration:0.6, ease:"power2.out"});
+
+  // ===================== ScrambleTextPlugin =====================
+  ["sc1","sc2","sc3","sc4","sc5"].forEach((id,i)=>{
+    gsap.to(`#${id}`,{
+      duration:2,
+      delay:i*0.5,
+      scrambleText:{
+        text:`SCRAMBLED ${i+1}`,
+        chars:"01ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        revealDelay:0.5,
+        speed:0.5
+      }
+    });
+  });
+
+</script>
+</body>
+</html>

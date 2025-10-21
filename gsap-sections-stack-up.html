@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GSAP Section Stacking - All Methods with ScrollSmoother</title>
+  <style>
+    body, html {
+      margin: 0;
+      background: #111;
+      color: #fff;
+      font-family: sans-serif;
+    }
+
+    section {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      font-weight: bold;
+    }
+
+    .panel1 { background: #e74c3c; }
+    .panel2 { background: #3498db; }
+    .panel3 { background: #2ecc71; }
+
+    /* Container for method 2 and 3 */
+    .container {
+      position: relative;
+      height: 400vh;
+    }
+    .stack-abs {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+    }
+
+    h2.demo-title {
+      text-align: center;
+      margin: 0;
+      padding: 1rem;
+      font-size: 2rem;
+      background: #000;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* ScrollSmoother wrapper */
+    #smooth-wrapper {
+      height: 100%;
+      overflow: hidden;
+    }
+    #smooth-content {
+      will-change: transform;
+    }
+  </style>
+</head>
+<body>
+
+<div id="smooth-wrapper">
+  <div id="smooth-content">
+
+    <h2 class="demo-title">Method 1: Pin Each Section + TranslateY</h2>
+    <section class="panel1">Section 1</section>
+    <section class="panel2">Section 2</section>
+    <section class="panel3">Section 3</section>
+
+    <h2 class="demo-title">Method 2: Pin Container + Timeline</h2>
+    <div class="container">
+      <section class="panel1">Section 1</section>
+      <section class="panel2">Section 2</section>
+      <section class="panel3">Section 3</section>
+    </div>
+
+    <h2 class="demo-title">Method 3: Absolute Positioned Stack</h2>
+    <div class="container stack-container">
+      <section class="panel1 stack-abs">Section 1</section>
+      <section class="panel2 stack-abs">Section 2</section>
+      <section class="panel3 stack-abs">Section 3</section>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollSmoother.min.js"></script>
+<script>
+  gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
+
+  // Create smooth scrolling effect
+  ScrollSmoother.create({
+    wrapper: "#smooth-wrapper",
+    content: "#smooth-content",
+    smooth: 1.2,    // smoothness (lower = faster)
+    effects: true
+  });
+
+  // --------------------
+  // METHOD 1: Pin Each Section
+  // --------------------
+  document.querySelectorAll("#smooth-content > section").forEach((panel, i) => {
+    if (i === 0) return; // skip first section
+    gsap.from(panel, {
+      yPercent: 100,
+      ease: "none",
+      scrollTrigger: {
+        trigger: panel,
+        start: "top bottom",
+        scrub: true,
+        pin: true,
+      }
+    });
+  });
+
+  // --------------------
+  // METHOD 2: Pin Container + Timeline
+  // --------------------
+  let tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: ".container",
+      pin: true,
+      scrub: true,
+      start: "top top",
+      end: "+=200%"
+    }
+  });
+
+  tl.to(".container .panel2", { yPercent: -100 })
+    .to(".container .panel3", { yPercent: -200 });
+
+  // --------------------
+  // METHOD 3: Absolute Positioned Stack
+  // --------------------
+  let panels = gsap.utils.toArray(".stack-container .stack-abs");
+  panels.forEach((panel, i) => {
+    gsap.to(panel, {
+      yPercent: -100 * i,
+      ease: "none",
+      scrollTrigger: {
+        trigger: ".stack-container",
+        start: "top top",
+        end: "+=300%",
+        scrub: true
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

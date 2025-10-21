@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Services</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <style>
+    .service-box {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      border-radius: 1rem;
+      background-size: cover;
+      background-position: center;
+    }
+    .service-overlay,
+    .service-desc {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+    }
+    .service-overlay {
+      flex-direction: column;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(2px);
+    }
+    .service-title {
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+    }
+    .service-desc {
+      background: rgba(0, 0, 0, 0.85);
+      color: white;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body class="bg-gray-900 text-white">
+
+  <section class="py-16 px-6">
+    <h2 class="text-4xl font-bold text-center mb-12">Our Services</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+      
+      <!-- Service Box 1 -->
+      <div class="service-box h-64" style="background-image:url('https://picsum.photos/600/400?random=1')">
+        <div class="service-overlay">
+          <div class="service-title">Web Development</div>
+        </div>
+        <div class="service-desc">We provide innovative web development services to build modern, responsive websites.</div>
+      </div>
+
+      <!-- Service Box 2 -->
+      <div class="service-box h-64" style="background-image:url('https://picsum.photos/600/400?random=2')">
+        <div class="service-overlay">
+          <div class="service-title">App Development</div>
+        </div>
+        <div class="service-desc">Custom mobile app development solutions to scale your business on iOS and Android.</div>
+      </div>
+
+      <!-- Service Box 3 -->
+      <div class="service-box h-64" style="background-image:url('https://picsum.photos/600/400?random=3')">
+        <div class="service-overlay">
+          <div class="service-title">SEO Optimization</div>
+        </div>
+        <div class="service-desc">SEO strategies to boost your website ranking and drive targeted traffic.</div>
+      </div>
+
+      <!-- Service Box 4 -->
+      <div class="service-box h-64" style="background-image:url('https://picsum.photos/600/400?random=4')">
+        <div class="service-overlay">
+          <div class="service-title">Graphic Design</div>
+        </div>
+        <div class="service-desc">Creative graphic design services to make your brand stand out visually.</div>
+      </div>
+
+      <!-- Service Box 5 -->
+      <div class="service-box h-64" style="background-image:url('https://picsum.photos/600/400?random=5')">
+        <div class="service-overlay">
+          <div class="service-title">E-Commerce</div>
+        </div>
+        <div class="service-desc">End-to-end eCommerce solutions to set up and grow your online store.</div>
+      </div>
+
+      <!-- Service Box 6 -->
+      <div class="service-box h-64" style="background-image:url('https://picsum.photos/600/400?random=6')">
+        <div class="service-overlay">
+          <div class="service-title">Digital Marketing</div>
+        </div>
+        <div class="service-desc">Tailored digital marketing campaigns to increase conversions and sales.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    document.querySelectorAll('.service-box').forEach(box => {
+      const overlay = box.querySelector('.service-overlay');
+      const desc = box.querySelector('.service-desc');
+
+      // Set initial states
+      gsap.set(overlay, { yPercent: 0, opacity: 1 });
+      gsap.set(desc, { yPercent: 100, opacity: 0 });
+
+      const tl = gsap.timeline({ paused: true });
+
+      tl.to(overlay, {
+        yPercent: -100, // move overlay up
+        opacity: 0,
+        duration: 0.5,
+        ease: "power3.inOut"
+      }, 0) // start at same time
+      .to(desc, {
+        yPercent: 0,
+        opacity: 1,
+        duration: 0.5,
+        ease: "power3.inOut"
+      }, 0); // 👈 start at the SAME time as overlay
+
+      box.addEventListener('mouseenter', () => tl.play());
+      box.addEventListener('mouseleave', () => tl.reverse());
+    });
+  </script>
+
+</body>
+</html>

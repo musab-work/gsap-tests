@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Scramble with GSAP</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <style>
+    body { 
+      display:flex; justify-content:center; align-items:center; 
+      height:100vh; background:#111; color:#0f0; font-family:monospace; 
+      font-size:2rem; 
+    }
+  </style>
+</head>
+<body>
+  <div id="text">HELLO WORLD</div>
+
+  <script>
+    const el = document.getElementById("text");
+    const finalText = el.textContent;
+    const chars = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ!?";
+    
+    el.textContent = ""; // start blank
+    
+    gsap.to({}, { 
+      duration: 2, 
+      repeat: 0, 
+      onUpdate: function() {
+        let progress = this.progress();
+        let revealedCount = Math.floor(progress * finalText.length);
+        let scrambled = finalText
+          .split("")
+          .map((ch, i) => i < revealedCount ? ch : chars[Math.floor(Math.random()*chars.length)])
+          .join("");
+        el.textContent = scrambled;
+      }
+    });
+  </script>
+</body>
+</html>

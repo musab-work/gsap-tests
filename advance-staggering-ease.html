@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Advanced Tween Ease vs Stagger Ease</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 80px;
+      margin: 50px;
+      font-family: sans-serif;
+      background: #111;
+      color: #fff;
+    }
+    h2 {
+      margin: 0 0 20px 0;
+      font-size: 20px;
+      text-align: center;
+    }
+    .row {
+      display: flex;
+      gap: 20px;
+    }
+    .box {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: #00ffcc;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Tween Ease (stagger linear)</h2>
+<div class="row tween-ease">
+  <div class="box"></div>
+  <div class="box"></div>
+  <div class="box"></div>
+  <div class="box"></div>
+  <div class="box"></div>
+</div>
+
+<h2>Stagger Ease (tween linear)</h2>
+<div class="row stagger-ease">
+  <div class="box"></div>
+  <div class="box"></div>
+  <div class="box"></div>
+  <div class="box"></div>
+  <div class="box"></div>
+</div>
+
+<h2>Combined Tween Ease + Stagger Ease</h2>
+<div class="row combined-ease">
+  <div class="box"></div>
+  <div class="box"></div>
+  <div class="box"></div>
+  <div class="box"></div>
+  <div class="box"></div>
+</div>
+
+<script>
+  // -------------------------
+  // 1. Tween Ease with linear stagger
+  // -------------------------
+  gsap.to(".tween-ease .box", {
+    y: -120,
+    rotation: 360,
+    scale: 1.5,
+    backgroundColor: "#ff4d4d",
+    duration: 1.2,
+    repeat: -1,
+    yoyo: true,
+    ease: "power2.inOut", // tween motion eased
+    stagger: 0.2           // linear stagger
+  });
+
+  // -------------------------
+  // 2. Stagger Ease with linear tween
+  // -------------------------
+  gsap.to(".stagger-ease .box", {
+    y: -120,
+    rotation: 360,
+    scale: 1.5,
+    backgroundColor: "#ff4d4d",
+    duration: 1.2,
+    repeat: -1,
+    yoyo: true,
+    ease: "linear",         // tween linear
+    stagger: {
+      each: 0.3,
+      ease: "power2.inOut"  // stagger timing eased
+    }
+  });
+
+  // -------------------------
+  // 3. Combined Tween Ease + Stagger Ease
+  // -------------------------
+  gsap.to(".combined-ease .box", {
+    y: -120,
+    rotation: 360,
+    scale: 1.5,
+    backgroundColor: "#ff4d4d",
+    duration: 1.2,
+    repeat: -1,
+    yoyo: true,
+    ease: "power1.inOut",       // tween motion eased
+    stagger: {
+      each: 0.25,
+      from: "center",
+      ease: "power2.inOut",     // stagger timing eased
+      yoyo: true
+    }
+  });
+</script>
+
+</body>
+</html>

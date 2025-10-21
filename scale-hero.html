@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT Company</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <style>
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: opacity 0.4s ease;
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* Overlay for better text readability */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: white;
+    }
+
+    /* Circle mask container */
+    .mask-container {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 5;
+      pointer-events: none;
+      clip-path: circle(0% at 50% 50%);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900 flex flex-col min-h-screen overflow-hidden">
+
+  <!-- Header -->
+  <header class="bg-white shadow-md relative z-20">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-blue-600">TechNova</h1>
+      <nav class="space-x-6 hidden md:block">
+        <a href="#" class="hover:text-blue-600">Home</a>
+        <a href="#services" class="hover:text-blue-600">Services</a>
+        <a href="#contact" class="hover:text-blue-600">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Wrapper -->
+  <main class="flex-1 relative">
+    <!-- Slides -->
+    <section class="hero-slide bg-gray-50 z-10" style="background-image: url('https://images.unsplash.com/photo-1521790797524-b2497295b8a0?auto=format&fit=crop&w=1400&q=80');">
+      <div class="hero-overlay"></div>
+      <div class="hero-content max-w-3xl">
+        <h2 class="text-4xl md:text-6xl font-extrabold mb-4">Innovative IT Solutions</h2>
+        <p class="text-lg md:text-xl mb-6 text-gray-200">
+          We help startups and enterprises build scalable digital solutions.
+        </p>
+        <a href="#contact" class="bg-blue-600 text-white px-6 py-3 rounded-full shadow hover:bg-blue-700 transition">
+          Get Started
+        </a>
+      </div>
+    </section>
+
+    <section class="hero-slide opacity-0" style="background-image: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1400&q=80');">
+      <div class="hero-overlay"></div>
+      <div class="hero-content max-w-3xl">
+        <h2 class="text-4xl md:text-6xl font-extrabold mb-4">Cloud & AI Experts</h2>
+        <p class="text-lg md:text-xl mb-6 text-gray-200">
+          We deliver future-ready cloud and AI-powered systems.
+        </p>
+        <a href="#contact" class="bg-blue-600 text-white px-6 py-3 rounded-full shadow hover:bg-blue-700 transition">
+          Learn More
+        </a>
+      </div>
+    </section>
+
+    <section class="hero-slide opacity-0" style="background-image: url('https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=1400&q=80');">
+      <div class="hero-overlay"></div>
+      <div class="hero-content max-w-3xl">
+        <h2 class="text-4xl md:text-6xl font-extrabold mb-4">Secure & Scalable</h2>
+        <p class="text-lg md:text-xl mb-6 text-gray-200">
+          We prioritize security and scalability for every project.
+        </p>
+        <a href="#contact" class="bg-blue-600 text-white px-6 py-3 rounded-full shadow hover:bg-blue-700 transition">
+          Contact Us
+        </a>
+      </div>
+    </section>
+
+    <!-- Mask container for revealing next slide -->
+    <div class="mask-container"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-300 text-center py-4 relative z-20">
+    <p>&copy; 2025 TechNova IT Solutions. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    const slides = document.querySelectorAll(".hero-slide");
+    const maskContainer = document.querySelector(".mask-container");
+
+    let current = 0;
+    let isAnimating = false;
+
+    function showNextSlide() {
+      if (isAnimating) return;
+      isAnimating = true;
+
+      const prev = current;
+      current = (current + 1) % slides.length;
+
+      // Clone next slide into mask container
+      maskContainer.innerHTML = "";
+      const clone = slides[current].cloneNode(true);
+      clone.style.opacity = "1";
+      maskContainer.appendChild(clone);
+      maskContainer.style.zIndex = 20;
+
+      const tl = gsap.timeline({
+        onComplete: () => {
+          maskContainer.style.clipPath = "circle(0% at 50% 50%)";
+          maskContainer.innerHTML = "";
+          maskContainer.style.zIndex = 5;
+          isAnimating = false;
+        }
+      });
+
+      tl.to(maskContainer, {
+        clipPath: "circle(150% at 50% 50%)",
+        duration: 2,
+        ease: "power4.inOut",
+        onUpdate: () => {
+          if (tl.progress() > 0.5 && slides[prev].style.opacity !== "0") {
+            slides[prev].style.opacity = "0";
+            slides[current].style.opacity = "1";
+          }
+        }
+      });
+    }
+
+    setInterval(showNextSlide, 4000); // little more time for user to read
+  </script>
+
+</body>
+</html>

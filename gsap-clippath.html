@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GSAP Circle Reveal Smooth Loop</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.0/gsap.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: sans-serif;
+    }
+
+    .container {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+    }
+
+    .section {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: white;
+      clip-path: circle(0% at 50% 50%);
+    }
+
+    .section1 { background: #e74c3c; }
+    .section2 { background: #3498db; }
+    .section3 { background: #2ecc71; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="section section1">Section 1</div>
+  <div class="section section2">Section 2</div>
+  <div class="section section3">Section 3</div>
+</div>
+
+<script>
+  const tl = gsap.timeline({ repeat: -1, defaults: { duration: 1.5, ease: "power1.inOut" } });
+
+  // Section 1 shows first
+  tl.set(".section1", { clipPath: "circle(150% at 50% 50%)", zIndex: 1 });
+
+  // Section 2 reveal, shrink section1
+  tl.set(".section2", { zIndex: 2 })
+    .to(".section2", { clipPath: "circle(150% at 50% 50%)", delay: 1 })
+    .to(".section1", { clipPath: "circle(0% at 50% 50%)" });
+
+  // Section 3 reveal, shrink section2
+  tl.set(".section3", { zIndex: 3 })
+    .to(".section3", { clipPath: "circle(150% at 50% 50%)", delay: 1 })
+    .to(".section2", { clipPath: "circle(0% at 50% 50%)" });
+
+  // Section 1 reveal, shrink section3
+  tl.set(".section1", { zIndex: 4 })
+    .to(".section1", { clipPath: "circle(150% at 50% 50%)", delay: 1 })
+    .to(".section3", { clipPath: "circle(0% at 50% 50%)" });
+</script>
+
+</body>
+</html>

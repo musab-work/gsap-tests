@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GSAP Advanced Stagger Example</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #111;
+      margin: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, 60px);
+      grid-gap: 20px;
+    }
+    .box {
+      width: 60px;
+      height: 60px;
+      background: #00ffcc;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="grid">
+  <div class="box"></div>
+  <div class="box"></div>
+  <div class="box"></div>
+  <div class="box"></div>
+  <div class="box"></div>
+  <div class="box"></div>
+  <div class="box"></div>
+  <div class="box"></div>
+  <div class="box"></div>
+  <div class="box"></div>
+</div>
+
+<script>
+  gsap.to(".box", {
+    y: -150,               // move up 150px
+    rotation: 360,          // rotate each box
+    scale: 1.5,             // scale up
+    duration: 1,
+    repeat: -1,             // infinite repeat
+    yoyo: true,             // reverse animation
+    ease: "power3.out",   // smooth easing
+    stagger: {
+      ease: "power1.inOut",   // smooth easing
+      each: 0.2,            // delay between each box
+      from: "center",       // stagger starts from center
+      amount: 2,            // total stagger time for all boxes
+      grid: "auto",         // auto grid calculation
+      axis: "y",            // stagger based on vertical position
+      start: 0,             // optional start delay
+      yoyo: true            // reverse stagger order on yoyo
+    }
+  });
+</script>
+
+</body>
+</html>

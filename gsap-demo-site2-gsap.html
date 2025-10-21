@@ -50,6 +50,118 @@
     body.loading {
       overflow: hidden;
     }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background-size: cover;
+      background-position: center;
+      transition: opacity 0.4s ease;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: white;
+    }
+
+    .mask-container {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 5;
+      pointer-events: none;
+      clip-path: circle(0% at 50% 50%);
+    }
+
+    /* services  */
+    .service-box {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      border-radius: 1rem;
+      background-size: cover;
+      background-position: center;
+    }
+    .service-overlay,
+    .service-desc {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+    }
+    .service-overlay {
+      flex-direction: column;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(2px);
+    }
+    .service-title {
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+    }
+    .service-desc {
+      background: rgba(0, 0, 0, 0.85);
+      color: white;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+
+    
+    .project-box {
+      background-size: cover;
+      background-position: center;
+      cursor: pointer;
+      overflow: hidden;
+      border-radius: 0.75rem;
+      display: flex;
+      align-items: flex-end;
+      position: relative;
+      transition: box-shadow 0.3s ease;
+      min-height: 280px;
+    }
+    .project-box:hover {
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+    .info {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      padding: 1rem;
+      transform: translateY(100%);
+    }
+    .big-text {
+      font-weight:900;
+      font-size: clamp(48px, 12vw, 160px);
+      line-height:0.9;
+      letter-spacing:-1px;
+      -webkit-background-clip:text;
+      background-clip:text;
+      -webkit-text-fill-color:transparent;
+      text-align:center;
+      background-size:cover;
+      background-position:50% 30%;
+      margin:0;
+      padding:0 1rem;
+    }
   </style>
 </head>
 <body class="bg-gray-50 text-gray-800">
@@ -75,36 +187,70 @@
   </header>
   <div id="smooth-wrapper">
     <div id="smooth-content">
+      <!-- HERO (Animated with GSAP) -->
+      <div id="home" class="relative h-screen overflow-hidden">
+        <!-- Slides -->
+        <section class="hero-slide z-10" style="background-image: url('https://images.unsplash.com/photo-1536104968055-4d61aa56f46a?auto=format&fit=crop&w=1600&q=80');">
+          <div class="hero-overlay"></div>
+          <div class="hero-content max-w-3xl">
+            <h2 class="text-5xl md:text-6xl font-extrabold mb-4">Building Smarter. Building Better.</h2>
+            <p class="text-lg md:text-xl mb-6">We deliver next-generation construction solutions that are sustainable, efficient, and innovative.</p>
+            <a href="#services" class="bg-blue-600 text-white px-6 py-3 rounded-full shadow hover:bg-blue-700 transition">Explore Our Services</a>
+          </div>
+        </section>
 
-      <!-- HERO -->
-      <section id="home" class="relative h-screen flex items-center justify-center bg-cover bg-center text-white"
-        style="background-image:url('https://images.unsplash.com/photo-1536104968055-4d61aa56f46a?auto=format&fit=crop&w=1600&q=80');">
-        <div class="absolute inset-0 bg-black bg-opacity-50"></div>
-        <div class="relative text-center max-w-3xl px-4">
-          <h2 class="text-5xl md:text-6xl font-bold mb-4">Building Smarter. Building Better.</h2>
-          <p class="text-lg md:text-xl mb-6">We deliver next-generation construction solutions that are sustainable, efficient, and innovative.</p>
-          <a href="#services" class="bg-blue-600 text-white px-6 py-3 rounded-full hover:bg-blue-500 transition">Explore Our Services</a>
-        </div>
-      </section>
+        <section class="hero-slide opacity-0" style="background-image: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=80');">
+          <div class="hero-overlay"></div>
+          <div class="hero-content max-w-3xl">
+            <h2 class="text-5xl md:text-6xl font-extrabold mb-4">Smart Construction Management</h2>
+            <p class="text-lg md:text-xl mb-6">Transparent project tracking and automation to save time and costs.</p>
+            <a href="#projects" class="bg-blue-600 text-white px-6 py-3 rounded-full shadow hover:bg-blue-700 transition">View Projects</a>
+          </div>
+        </section>
+
+        <section class="hero-slide opacity-0" style="background-image: url('https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=1600&q=80');">
+          <div class="hero-overlay"></div>
+          <div class="hero-content max-w-3xl">
+            <h2 class="text-5xl md:text-6xl font-extrabold mb-4">Sustainable Future</h2>
+            <p class="text-lg md:text-xl mb-6">Eco-friendly designs that reduce environmental impact and operating costs.</p>
+            <a href="#contact" class="bg-blue-600 text-white px-6 py-3 rounded-full shadow hover:bg-blue-700 transition">Contact Us</a>
+          </div>
+        </section>
+
+        <!-- Mask for reveal animation -->
+        <div class="mask-container"></div>
+      </div>
 
       <!-- SERVICES -->
-      <section id="services" class="py-20 fade-in bg-gray-100">
-        <div class="max-w-6xl mx-auto px-4 text-center">
-          <h3 class="text-3xl font-bold mb-12">Our Services</h3>
-          <div class="grid md:grid-cols-3 gap-8">
-            <div class="bg-white rounded-xl shadow p-6">
-              <h4 class="text-xl font-bold text-blue-700 mb-3">Design & Planning</h4>
-              <p>Architectural and engineering solutions that balance creativity with practicality.</p>
+
+      <section id="services" class="py-16 px-6">
+        <h2 class="text-4xl font-bold text-center mb-12">Our Services</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          
+          <!-- Service Box 1 -->
+          <div class="service-box h-64" style="background-image:url('https://picsum.photos/600/400?random=1')">
+            <div class="service-overlay">
+              <div class="service-title">Web Development</div>
             </div>
-            <div class="bg-white rounded-xl shadow p-6">
-              <h4 class="text-xl font-bold text-blue-700 mb-3">Construction Management</h4>
-              <p>End-to-end project execution with complete transparency and efficiency.</p>
-            </div>
-            <div class="bg-white rounded-xl shadow p-6">
-              <h4 class="text-xl font-bold text-blue-700 mb-3">Sustainability Consulting</h4>
-              <p>Green building strategies to reduce environmental impact and costs.</p>
-            </div>
+            <div class="service-desc">We provide innovative web development services to build modern, responsive websites.</div>
           </div>
+
+          <!-- Service Box 2 -->
+          <div class="service-box h-64" style="background-image:url('https://picsum.photos/600/400?random=2')">
+            <div class="service-overlay">
+              <div class="service-title">App Development</div>
+            </div>
+            <div class="service-desc">Custom mobile app development solutions to scale your business on iOS and Android.</div>
+          </div>
+
+          <!-- Service Box 3 -->
+          <div class="service-box h-64" style="background-image:url('https://picsum.photos/600/400?random=3')">
+            <div class="service-overlay">
+              <div class="service-title">SEO Optimization</div>
+            </div>
+            <div class="service-desc">SEO strategies to boost your website ranking and drive targeted traffic.</div>
+          </div>
+
         </div>
       </section>
 
@@ -167,6 +313,39 @@
         </div>
       </section>
 
+      <section class="w-full py-16 px-6 flex gap-4 ">
+        <div class="project-box flex-1" style="background-image: url('https://picsum.photos/id/1050/800/600');">
+          <div class="info">
+            <h3 class="text-xl font-semibold">Skyline Tower</h3>
+            <p class="text-sm">A 45-story mixed-use building completed in 2024.</p>
+          </div>
+        </div>
+        <div class="project-box flex-1" style="background-image: url('https://picsum.photos/id/1040/800/600');">
+          <div class="info">
+            <h3 class="text-xl font-semibold">Oceanview Mall</h3>
+            <p class="text-sm">Luxury shopping complex finished in 2023.</p>
+          </div>
+        </div>
+        <div class="project-box flex-1" style="background-image: url('https://picsum.photos/id/1032/800/600');">
+          <div class="info">
+            <h3 class="text-xl font-semibold">Mountain Villa</h3>
+            <p class="text-sm">Exclusive villa retreat completed in 2022.</p>
+          </div>
+        </div>
+        <div class="project-box flex-1" style="background-image: url('https://picsum.photos/id/1020/800/600');">
+          <div class="info">
+            <h3 class="text-xl font-semibold">Riverfront Offices</h3>
+            <p class="text-sm">Modern office pods built in 2025.</p>
+          </div>
+        </div>
+        <div class="project-box flex-1" style="background-image: url('https://picsum.photos/id/1010/800/600');">
+          <div class="info">
+            <h3 class="text-xl font-semibold">Urban Eco Park</h3>
+            <p class="text-sm">Sustainable green space launched in 2024.</p>
+          </div>
+        </div>
+      </section>
+
       <!-- TEAM -->
       <section id="team" class="py-20 fade-in bg-gray-100">
         <div class="max-w-6xl mx-auto px-4 text-center">
@@ -214,9 +393,17 @@
 
       <!-- CTA -->
       <section id="contact" class="py-20 bg-blue-700 text-white text-center fade-in">
-        <h3 class="text-3xl font-bold mb-4">Let's Build Something Great</h3>
         <p class="mb-6">Contact us today to get a free consultation and start your next project with confidence.</p>
+        <h3 class="text-3xl font-bold mb-4">Let's Build Something Great</h3>
         <a href="#" class="bg-white text-blue-700 px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition">Get in Touch</a>
+      </section>
+
+      <!-- Parallax -->
+      <section id="parallax">
+        <h1 id="parallax-text" class="big-text"
+          style="background-image: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80');">
+            WE BUILD FUTURES
+        </h1>
       </section>
 
       <!-- FOOTER -->
@@ -269,6 +456,79 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollSmoother.min.js"></script>
   <script>
+    const slides = document.querySelectorAll(".hero-slide");
+    const maskContainer = document.querySelector(".mask-container");
+    let current = 0;
+    let isAnimating = false;
+
+    function showNextSlide() {
+      if (isAnimating) return;
+      isAnimating = true;
+
+      const prev = current;
+      current = (current + 1) % slides.length;
+
+      maskContainer.innerHTML = "";
+      const clone = slides[current].cloneNode(true);
+      clone.style.opacity = "1";
+      maskContainer.appendChild(clone);
+      maskContainer.style.zIndex = 20;
+
+      const tl = gsap.timeline({
+        onComplete: () => {
+          maskContainer.style.clipPath = "circle(0% at 50% 50%)";
+          maskContainer.innerHTML = "";
+          maskContainer.style.zIndex = 5;
+          isAnimating = false;
+        }
+      });
+
+      tl.to(maskContainer, {
+        clipPath: "circle(150% at 50% 50%)",
+        duration: 1.2,
+        ease: "power4.inOut",
+        onUpdate: () => {
+          if (tl.progress() > 0.5 && slides[prev].style.opacity !== "0") {
+            slides[prev].style.opacity = "0";
+            slides[current].style.opacity = "1";
+          }
+        }
+      });
+    }
+
+    // Auto-change every 5s
+    setInterval(showNextSlide, 4000);
+  </script>
+  <script>
+    document.querySelectorAll('.service-box').forEach(box => {
+      const overlay = box.querySelector('.service-overlay');
+      const desc = box.querySelector('.service-desc');
+
+      // Set initial states
+      gsap.set(overlay, { yPercent: 0, opacity: 1 });
+      gsap.set(desc, { yPercent: 100, opacity: 0 });
+
+      const tl = gsap.timeline({ paused: true });
+
+      tl.to(overlay, {
+        yPercent: -100, // move overlay up
+        opacity: 0,
+        duration: 0.5,
+        ease: "power3.inOut"
+      }, 0) // start at same time
+      .to(desc, {
+        yPercent: 0,
+        opacity: 1,
+        duration: 0.5,
+        ease: "power3.inOut"
+      }, 0); // 👈 start at the SAME time as overlay
+
+      box.addEventListener('mouseenter', () => tl.play());
+      box.addEventListener('mouseleave', () => tl.reverse());
+    });
+  </script>
+
+  <script>
   window.addEventListener("load", () => { 
     gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
@@ -301,6 +561,42 @@
           toggleActions: "play none none reverse"
         }
       });
+    });
+
+    
+    const boxes = document.querySelectorAll(".project-box");
+
+    boxes.forEach((box) => {
+      box.addEventListener("mouseenter", () => {
+        boxes.forEach((b) => {
+          if (b === box) {
+            gsap.to(b, { flex: 4, duration: 0.5, ease: "power2.out" });
+            gsap.to(b.querySelector(".info"), { y: '0%', duration: 0.4, ease: "power2.out" });
+          } else {
+            gsap.to(b, { flex: 1, duration: 0.5, ease: "power2.out" });
+            gsap.to(b.querySelector(".info"), { y: '100%', duration: 0.4, ease: "power2.out" });
+          }
+        });
+      });
+
+      box.addEventListener("mouseleave", () => {
+        boxes.forEach((b) => {
+          gsap.to(b, { flex: 1, duration: 0.5, ease: "power2.out" });
+          gsap.to(b.querySelector(".info"), { y: '100%', duration: 0.4, ease: "power2.out" });
+        });
+      });
+    });
+
+    // Parallax text background
+    gsap.to("#parallax-text", {
+      backgroundPosition: "50% 70%",
+      ease: "none",
+      scrollTrigger: {
+        trigger: "#parallax",
+        start: "top bottom",
+        end: "bottom top",
+        scrub: true
+      }
     });
 
     // // Footer reveal animation

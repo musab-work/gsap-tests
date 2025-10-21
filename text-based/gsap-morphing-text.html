@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Morphing Text</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <style>
+    body {
+      display:flex; justify-content:center; align-items:center;
+      height:100vh; background:#111; color:#0f0; font-family:monospace;
+      font-size:3rem; text-align:center;
+    }
+    .word {
+      position:absolute;
+      opacity:0;
+    }
+    #container {
+      position:relative;
+      height:1em;
+    }
+  </style>
+</head>
+<body>
+  <div id="container">
+    <span class="word">HELLO</span>
+    <span class="word">WORLD</span>
+    <span class="word">GSAP</span>
+  </div>
+
+  <script>
+    const words = gsap.utils.toArray(".word");
+
+    // start by showing the first word
+    gsap.set(words[0], {opacity:1});
+
+    let index = 0;
+    function nextWord() {
+      const current = words[index];
+      const next = words[(index + 1) % words.length];
+      
+      gsap.to(current, {opacity:0, duration:2, ease:"power1.out"});
+      gsap.to(next, {opacity:1, duration:2, ease:"power1.out"});
+      
+      index = (index + 1) % words.length;
+    }
+
+    // loop every 2 seconds
+    setInterval(nextWord, 2000);
+  </script>
+</body>
+</html>

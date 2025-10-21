@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GSAP TextPlugin vs SplitText Examples</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/TextPlugin.min.js"></script>
+<script src="https://assets.codepen.io/16327/SplitText3.min.js"></script>
+<style>
+  body { background:#111; color:#0f0; font-family:monospace; padding:20px; }
+  h1 { margin-top:40px; font-size: 50px; }
+  .example { margin:20px 0; font-size:2rem; overflow:hidden; }
+  .letter, .word, .line { display:inline-block; opacity:0; }
+  .line-wrapper { display:block; overflow:hidden; }
+</style>
+</head>
+<body>
+
+<h1>GSAP TextPlugin Examples</h1>
+<div class="example" id="tp1">Hello</div>
+<div class="example" id="tp2">Typewriter</div>
+<div class="example" id="tp3">Morphing</div>
+<div class="example" id="tp4">Changing Text</div>
+<div class="example" id="tp5">Looping</div>
+
+<h1>GSAP SplitText Examples</h1>
+<div class="example" id="st1">Split by Characters</div>
+<div class="example" id="st2">Split by Words for Stagger</div>
+<div class="example" id="st3">Wave Effect</div>
+<div class="example" id="st4">Line Reveal</div>
+<div class="example" id="st5">Cinematic Entrance</div>
+
+<script>
+gsap.registerPlugin(TextPlugin);
+
+/*** === TextPlugin Examples === ***/
+
+// 1. Simple morph
+gsap.to("#tp1",{duration:2,text:"World!",ease:"power1.inOut"});
+
+// 2. Typewriter effect
+gsap.to("#tp2",{duration:2,text:"Animation",ease:"none"});
+
+// 3. Morphing different text
+gsap.to("#tp3",{duration:2,text:"GSAP Rocks",ease:"power1.inOut"});
+
+// 4. Changing text after delay
+gsap.to("#tp4",{duration:2,text:"Success!",ease:"power2.inOut", delay:1});
+
+// 5. Looping through multiple words
+const tp5Texts = ["One","Two","Three","Four"];
+let tp5Index = 0;
+function nextTP5(){
+  tp5Index = (tp5Index+1)%tp5Texts.length;
+  gsap.to("#tp5",{duration:1.5,text:tp5Texts[tp5Index],ease:"power1.inOut",onComplete:()=>setTimeout(nextTP5,500)});
+}
+setTimeout(nextTP5,500);
+
+/*** === SplitText Examples === ***/
+
+// Example 1: Split by characters
+const split1 = new SplitText("#st1",{type:"chars"});
+gsap.from(split1.chars,{opacity:0,y:20,duration:0.5,stagger:0.05,ease:"power2.out"});
+
+// Example 2: Split by words for stagger
+const split2 = new SplitText("#st2",{type:"words"});
+gsap.from(split2.words,{opacity:0,y:20,duration:0.6,stagger:0.3,ease:"power2.out"});
+
+// Example 3: Wave effect
+const split3 = new SplitText("#st3",{type:"chars"});
+gsap.fromTo(split3.chars,{y:0},{y:-20,opacity:1,duration:0.5,stagger:{each:0.1,yoyo:true,repeat:-1},ease:"power1.inOut"});
+
+// Example 4: Line reveal
+const split4 = new SplitText("#st4",{type:"lines"});
+gsap.from(split4.lines,{opacity:0,y:40,duration:0.8,stagger:0.4,ease:"power2.out"});
+
+// Example 5: Cinematic entrance
+const split5 = new SplitText("#st5",{type:"words"});
+gsap.from(split5.words,{opacity:0,y:50,scale:0.8,duration:0.7,stagger:0.25,ease:"power3.out"});
+
+</script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Trusted Partners — 3x3 Grid</title>
+
+  <!-- Tailwind for quick layout (optional) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <style>
+    /* visual layout tweaks */
+    body { background: #f8fafc; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+    .partners { max-width: 980px; margin: 6rem auto; padding: 2rem; }
+    h2 { font-weight: 700; letter-spacing: -0.02em; }
+
+    /* logo styling */
+    .partner {
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(16,24,40,0.04);
+      transition: transform .25s ease;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .partner-logo {
+      width: 140px;            /* consistent sizing */
+      height: auto;
+      object-fit: contain;
+      filter: grayscale(100%); /* start black & white */
+      will-change: filter, transform;
+      transition: transform .25s ease;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+      pointer-events: none;    /* keep pointer on parent for consistent hover */
+    }
+
+    /* subtle scale on wrapper for extra polish (kept in CSS for instant response) */
+    .partner:focus,
+    .partner:hover {
+      transform: translateY(-6px);
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="partners px-6">
+    <h2 class="text-3xl text-center mb-8">Trusted by Leading Brands</h2>
+
+    <!-- 3x3 grid -->
+    <div class="grid grid-cols-3 gap-6">
+      <!-- Row 1 -->
+      <button class="partner" aria-label="Netflix" title="Netflix" tabindex="0">
+        <img class="partner-logo" alt="Netflix logo" src="https://logo.clearbit.com/netflix.com">
+      </button>
+
+      <button class="partner" aria-label="Microsoft" title="Microsoft" tabindex="0">
+        <img class="partner-logo" alt="Microsoft logo" src="https://logo.clearbit.com/microsoft.com">
+      </button>
+
+      <button class="partner" aria-label="Apple" title="Apple" tabindex="0">
+        <img class="partner-logo" alt="Apple logo" src="https://logo.clearbit.com/apple.com">
+      </button>
+
+      <!-- Row 2 -->
+      <button class="partner" aria-label="Nike" title="Nike" tabindex="0">
+        <img class="partner-logo" alt="Nike logo" src="https://logo.clearbit.com/nike.com">
+      </button>
+
+      <button class="partner" aria-label="Google" title="Google" tabindex="0">
+        <img class="partner-logo" alt="Google logo" src="https://logo.clearbit.com/google.com">
+      </button>
+
+      <button class="partner" aria-label="Twitter" title="Twitter" tabindex="0">
+        <img class="partner-logo" alt="Twitter logo" src="https://logo.clearbit.com/twitter.com">
+      </button>
+
+      <!-- Row 3 -->
+      <button class="partner" aria-label="Facebook" title="Facebook" tabindex="0">
+        <img class="partner-logo" alt="Facebook logo" src="https://logo.clearbit.com/facebook.com">
+      </button>
+
+      <button class="partner" aria-label="Instagram" title="Instagram" tabindex="0">
+        <img class="partner-logo" alt="Instagram logo" src="https://logo.clearbit.com/instagram.com">
+      </button>
+
+      <button class="partner" aria-label="YouTube" title="YouTube" tabindex="0">
+        <img class="partner-logo" alt="YouTube logo" src="https://logo.clearbit.com/youtube.com">
+      </button>
+    </div>
+  </section>
+
+  <script>
+    // GSAP hover/focus animation: grayscale -> color, and back.
+    // Using the wrapper (.partner) for hover/keyboard interactions and the img for the filter.
+    document.querySelectorAll('.partner').forEach(wrapper => {
+      const img = wrapper.querySelector('.partner-logo');
+
+      // On pointer hover
+      wrapper.addEventListener('mouseenter', () => {
+        gsap.to(img, { filter: 'grayscale(0%)', duration: 0.35, ease: 'power2.out' });
+      });
+      wrapper.addEventListener('mouseleave', () => {
+        gsap.to(img, { filter: 'grayscale(100%)', duration: 0.35, ease: 'power2.in' });
+      });
+
+      // Keyboard accessibility (focus/blur)
+      wrapper.addEventListener('focus', () => {
+        gsap.to(img, { filter: 'grayscale(0%)', duration: 0.35, ease: 'power2.out' });
+      });
+      wrapper.addEventListener('blur', () => {
+        gsap.to(img, { filter: 'grayscale(100%)', duration: 0.35, ease: 'power2.in' });
+      });
+
+      // For touch devices: tap toggles color briefly
+      wrapper.addEventListener('touchstart', () => {
+        gsap.to(img, { filter: 'grayscale(0%)', duration: 0.2 });
+      });
+      wrapper.addEventListener('touchend', () => {
+        gsap.to(img, { filter: 'grayscale(100%)', duration: 0.4 });
+      });
+    });
+  </script>
+
+</body>
+</html>
